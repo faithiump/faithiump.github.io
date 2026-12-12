@@ -1,4 +1,4 @@
-// site.js: the mobile menu, the light/dark toggle, the nav fade, the scroll pop-ups and the logo panic on tap. (The avatar blink is pure CSS, see css/theme.css.)
+// site.js: the mobile menu, the light/dark toggle, the nav fade, the scroll pop-ups, the logo panic on tap, and the Credentials frame labels and tabs. (The avatar blink is pure CSS, see css/theme.css.)
 
 // An "IIFE" (a function that runs itself right away) keeps these variables private,
 // so they cannot clash with any other script on the page.
@@ -168,4 +168,67 @@
   // Coming back with the Back button can restore the page exactly as it was left, mid-panic.
   // pageshow fires then too, so the face is calm again.
   window.addEventListener("pageshow", function () { avatar.classList.remove("is-panicking"); });
+})();
+
+
+// Credentials: a "FRAME 01/04" label on each post's photos, counted from the posts on the page.
+(function () {
+  var frames = document.querySelectorAll(".feed .post .post__frame");
+  var total = String(frames.length).padStart(2, "0");
+  frames.forEach(function (frame, i) {
+    var label = document.createElement("span");
+    label.className = "post__frame-label";
+    label.setAttribute("aria-hidden", "true");   // decorative: the post already says what it is
+    label.textContent = "FRAME " + String(i + 1).padStart(2, "0") + "/" + total;
+    frame.appendChild(label);
+  });
+})();
+
+
+// Credentials: the profile tabs (Posts, About, Toolkit, Photos).
+// The tab for the section you are looking at turns pink. IntersectionObserver watches a thin
+// band across the screen (30% to 35% from the top) and tells us which sections are in it.
+(function () {
+  var tabs = document.querySelectorAll(".fb-tabs [data-tab]");
+  var sections = document.querySelectorAll("[data-tab-section]");
+  if (!tabs.length || !sections.length || !("IntersectionObserver" in window)) return;
+
+  var inBand = new Set();
+  var clicked = "";        // a tab you just clicked wins for a moment, when its section shares the band
+  var clickedUntil = 0;
+
+  function setActive(name) {
+    tabs.forEach(function (tab) {
+      if (tab.dataset.tab === name) tab.setAttribute("aria-current", "true");
+      else tab.removeAttribute("aria-current");
+    });
+  }
+
+  function pick() {
+    // Sections in page order. On wide screens several share the band (the three cards in a row,
+    // the feed and the sidebar), so the first one in the page wins unless you just clicked another.
+    var names = [];
+    sections.forEach(function (el) { if (inBand.has(el)) names.push(el.dataset.tabSection); });
+    if (!names.length) return;                        // between sections: keep the last one
+    if (clicked && Date.now() < clickedUntil && names.indexOf(clicked) !== -1) setActive(clicked);
+    else setActive(names[0]);
+  }
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) inBand.add(entry.target); else inBand.delete(entry.target);
+    });
+    pick();
+  }, { rootMargin: "-30% 0px -65% 0px" });
+  sections.forEach(function (el) { observer.observe(el); });
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      clicked = tab.dataset.tab;
+      clickedUntil = Date.now() + 1500;
+      setActive(clicked);
+    });
+  });
+
+  setActive("posts");   // like a social profile: Posts is the first tab you see
 })();

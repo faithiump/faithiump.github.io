@@ -218,33 +218,205 @@ a { color: var(--accent-text); }
 .writing-intro { max-width: 760px; margin-bottom: 48px; }
 
 
-/* ---------- Credentials: About me ---------- */
+/* ---------- Credentials: a Facebook-style profile ---------- */
 
-/* ---------- Credentials: a profile column and a feed of milestone posts ---------- */
-
-.profile { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 40px; align-items: start; }
-.profile__side { display: grid; gap: 28px; }
-
-/* The profile card: round photo, name, handle, a row of counts, the bio and skill chips */
-.profile-card__photo {
-  width: 152px; aspect-ratio: 1; border-radius: 50%; overflow: hidden;
-  background: var(--paper); border: 3px solid var(--pink);
+/* Whimsy sprite paths in one place. Light mode swaps the white sparkles for the dark-edged "on-light" ones. */
+:root {
+  --sparkle-1: url(../assets/img/whimsy/sparkle-1.svg);
+  --sparkle-2: url(../assets/img/whimsy/sparkle-2.svg);
+  --sparkle-3: url(../assets/img/whimsy/sparkle-3.svg);
+  /* the profile cover: pink and dark */
+  --cover-from: #3A1F29; --cover-to: #140D10; --cover-pink: rgba(232, 120, 154, .55);
 }
-.profile-card__photo img { width: 100%; height: 100%; object-fit: cover; }
-.profile-card__name { margin-top: 18px; font-family: "DM Serif Display", serif; font-weight: 400; font-size: 30px; line-height: 1.1; color: var(--text); }
-.profile-card__handle { margin-top: 6px; font-size: 14px; color: var(--text-3); }
-.profile-card__stats {
-  display: flex; gap: 22px; margin: 18px 0 0; padding: 14px 0; list-style: none;
-  border-top: 1px solid var(--divider); border-bottom: 1px solid var(--divider);
-  font-size: 14px; color: var(--text-2);
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --sparkle-1: url(../assets/img/whimsy/sparkle-1-on-light.svg);
+    --sparkle-2: url(../assets/img/whimsy/sparkle-2-on-light.svg);
+    --sparkle-3: url(../assets/img/whimsy/sparkle-3-on-light.svg);
+    --cover-from: #F7DCE5; --cover-to: #FFF7FA; --cover-pink: rgba(232, 120, 154, .45);
+  }
 }
-.profile-card__stats b { display: block; font-family: var(--font-pixel); font-size: 22px; line-height: 1.2; color: var(--accent-text); }
-.profile-card p { margin-top: 16px; color: var(--text); }
-.profile-card .chips { margin-top: 20px; }
-.profile-card .chip { font-size: 13px; }
+:root[data-theme="light"] {
+  --sparkle-1: url(../assets/img/whimsy/sparkle-1-on-light.svg);
+  --sparkle-2: url(../assets/img/whimsy/sparkle-2-on-light.svg);
+  --sparkle-3: url(../assets/img/whimsy/sparkle-3-on-light.svg);
+  --cover-from: #F7DCE5; --cover-to: #FFF7FA; --cover-pink: rgba(232, 120, 154, .45);
+}
+
+/* A slightly narrower container for this page (1100px instead of 1200px) */
+.container--profile { width: min(1100px, 100% - 48px); }
+.page--profile { display: grid; gap: 32px; padding-top: 40px; }
+
+/* The big header card does not hop on hover like the small cards do */
+.fb-head:hover, .fb-side .window:hover { transform: none; }
+
+/* The cover: gradient + grid with crosses + two soft flares. overflow: visible on .fb-cover lets the cat
+   hang over its bottom edge; the art layer inside clips the grid and flares to the cover. */
+.fb-cover { position: relative; height: 260px; }
+.fb-cover__art {
+  position: absolute; inset: 0; overflow: hidden;
+  background:
+    radial-gradient(120% 140% at 85% 110%, var(--cover-pink), transparent 55%),
+    linear-gradient(160deg, var(--cover-from), var(--cover-to));
+}
+.fb-cover__grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+/* the crosses, the same stencil trick as the page background (css/bg-grid-flares.css), on 40px cells */
+.fb-cover__grid::after {
+  content: ""; position: absolute; inset: 0; background: var(--grid-cross);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40' shape-rendering='crispEdges'%3E%3Crect x='0' y='3' width='7' height='1'/%3E%3Crect x='3' y='0' width='1' height='7'/%3E%3C/svg%3E") -3px -3px / 40px 40px repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40' shape-rendering='crispEdges'%3E%3Crect x='0' y='3' width='7' height='1'/%3E%3Crect x='3' y='0' width='1' height='7'/%3E%3C/svg%3E") -3px -3px / 40px 40px repeat;
+}
+.fb-cover__flare { position: absolute; border-radius: 50%; filter: blur(60px); }
+.fb-cover__flare--1 { width: 360px; height: 220px; left: 8%; top: -30%; background: var(--flare-1); opacity: .45; }
+.fb-cover__flare--2 { width: 300px; height: 200px; right: 18%; bottom: -35%; background: var(--flare-3); opacity: .5; }
+.fb-cover__rec {
+  position: absolute; left: 16px; top: 14px;
+  padding: 3px 8px; border-radius: 4px; background: rgba(20, 13, 16, .55);
+  font-family: var(--font-label); font-size: 11px; letter-spacing: .12em; color: #FAF4F6;
+}
+.fb-cover__rec::first-letter { color: var(--pink); }
+
+/* Twinkling sparkles on the cover */
+.fb-spark {
+  position: absolute; width: 22px; height: 22px;
+  background: var(--sparkle-1) center / contain no-repeat; image-rendering: pixelated;
+  animation: spark-twinkle 2.6s steps(4) infinite;
+}
+.fb-spark--1 { left: 30%; top: 22%; }
+.fb-spark--2 { left: 52%; top: 58%; width: 16px; height: 16px; background-image: var(--sparkle-2); animation-delay: -.7s; }
+.fb-spark--3 { left: 68%; top: 16%; width: 28px; height: 28px; background-image: var(--sparkle-3); animation-delay: -1.4s; }
+.fb-spark--4 { left: 12%; top: 64%; width: 14px; height: 14px; background-image: var(--sparkle-2); animation-delay: -2s; }
+.fb-spark--5 { left: 90%; top: 30%; width: 18px; height: 18px; animation-delay: -1s; }
+@keyframes spark-twinkle {
+  0%, 100% { opacity: .25; transform: scale(.6); }
+  50%      { opacity: 1;   transform: scale(1); }
+}
+
+/* The black cat: 6 frames side by side (each 40 x 32, so 5:4). It sits on the cover's bottom edge.
+   600% = 6 frames wide; ending at 120% with steps(6) shows frames 1 to 6 exactly (see the panic note in theme.css). */
+.fb-cat {
+  position: absolute; right: 56px; bottom: -14px; z-index: 2;
+  width: 120px; aspect-ratio: 5 / 4; pointer-events: none;
+  background: url(../assets/img/whimsy/cat-wag-sprite.svg) 0 0 / 600% 100% no-repeat;
+  animation: cat-wag 1.2s steps(6) infinite;
+}
+@keyframes cat-wag { to { background-position: 120% 0; } }
+
+/* 3 tiny hearts float up from the cat while you point at the header */
+.fb-cat__heart {
+  position: absolute; left: 50%; top: 10%; width: 14px; height: 14px; opacity: 0;
+  background: url(../assets/img/whimsy/heart-1.svg) center / contain no-repeat;
+}
+.fb-cat__heart:nth-child(1) { --x: -26px; }
+.fb-cat__heart:nth-child(2) { --x: 0px;   --d: .35s; }
+.fb-cat__heart:nth-child(3) { --x: 24px;  --d: .7s; }
+.fb-head:hover .fb-cat__heart { animation: heart-float 1.4s ease-out var(--d, 0s) infinite; }
+@keyframes heart-float {
+  0%   { opacity: 0; transform: translate(-50%, 0) scale(.6); }
+  20%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--x)), -70px) scale(1.1); }
+}
+
+/* Portrait + name + buttons. The portrait moves up by half its size to overlap the cover. */
+.fb-id {
+  display: flex; align-items: flex-end; gap: 24px; flex-wrap: wrap;
+  padding: 0 32px; position: relative; z-index: 1;
+}
+.fb-id__photo {
+  flex: none; width: 168px; aspect-ratio: 1; margin-top: -84px;
+  border-radius: 50%; overflow: hidden; background: var(--paper);
+  border: 4px solid var(--pink); box-shadow: 0 0 0 4px var(--bg);
+}
+.fb-id__photo img { width: 100%; height: 100%; object-fit: cover; }
+.fb-id__text { flex: 1 1 260px; min-width: 0; padding-top: 18px; }
+.fb-id__name { font-size: 40px; line-height: 1.1; }
+.fb-id__handle { margin-top: 6px; font-size: 15px; color: var(--text-3); }
+.fb-id__stats { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 12px; padding: 0; list-style: none; font-size: 14px; color: var(--text-2); }
+.fb-id__stats b { font-family: var(--font-pixel); font-variant-ligatures: none; font-size: 22px; line-height: 1.2; color: var(--accent-text); margin-right: 4px; }
+.fb-id__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-bottom: 4px; }
+.fb-id__actions .btn { padding: 11px 18px; font-size: 16px; }
+.fb-id__cam { width: 48px; height: 46px; padding: 0 !important; }
+.fb-id__cam img { width: 26px; height: auto; image-rendering: pixelated; }
+
+.fb-bio { padding: 22px 32px 0; max-width: 820px; }
+.fb-bio p + p { margin-top: 12px; }
+
+/* Tab strip. The active tab (set by site.js) is pink and underlined. */
+.fb-tabs {
+  display: flex; gap: 4px; margin-top: 22px; padding: 0 20px;
+  border-top: 1px solid var(--divider); overflow-x: auto; scrollbar-width: none;
+}
+.fb-tabs a {
+  flex: none; padding: 14px 16px 12px; border-bottom: 3px solid transparent;
+  font-family: var(--font-pixel); font-variant-ligatures: none; font-weight: 600; font-size: 16px;
+  color: var(--text-2); text-decoration: none;
+}
+.fb-tabs a:hover { color: var(--accent-text); }
+.fb-tabs a[aria-current="true"] { color: var(--accent-text); border-bottom-color: var(--accent-text); }
+
+/* B. Details row: three cards side by side */
+.fb-details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.toolkit__chips { margin-top: 20px; gap: 8px; }
+.toolkit__chips .chip { font-size: 13px; padding: 4px 10px; }
+
+/* C. Feed (2/3) and sidebar (1/3). The sidebar sticks under the nav while the feed scrolls.
+   Sticky stays inside .fb-main, so it can never slide over the footer. */
+.fb-main { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.fb-side { display: grid; gap: 24px; }
+/* Sticky only on screens tall enough to show the whole sidebar (about 790px) under the nav */
+@media (min-width: 901px) and (min-height: 900px) { .fb-side { position: sticky; top: 96px; } }
+.fb-side .window__body { padding: 20px 20px 22px; }
+
+.fb-photos__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 14px; padding: 0; list-style: none; }
+.fb-photos__grid a { display: block; border-radius: 6px; overflow: hidden; border: 1px solid var(--glass-border); }
+.fb-photos__grid img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform .25s ease; }
+.fb-photos__grid a:hover img { transform: scale(1.06); }
+
+/* The camera: 4 frames (idle, lens glint, small flash, big flash), each 34 x 26.
+   steps(1) holds each keyframe until the next one: a glint in the middle of the 5 s loop, then a 0.3 s flash at the end. */
+.fb-camera {
+  float: left; width: 68px; aspect-ratio: 34 / 26; margin: 2px 14px 0 0;
+  background: url(../assets/img/whimsy/camera-flash-sprite.svg) 0 0 / 400% 100% no-repeat;
+  animation: camera-flash 5s steps(1) infinite;
+}
+@keyframes camera-flash {
+  0%       { background-position: 0 0; }
+  48%      { background-position: 33.333% 0; }     /* glint */
+  52%      { background-position: 0 0; }
+  94%      { background-position: 66.667% 0; }     /* small flash */
+  97%, 100% { background-position: 100% 0; }       /* big flash */
+}
+.fb-cheese__text { margin-top: 6px; color: var(--text-2); }
+.fb-cheese__links { clear: both; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding: 0; list-style: none; }
+.fb-pill {
+  display: inline-block; padding: 6px 14px; border-radius: 999px;
+  background: var(--pink); color: var(--ink); text-decoration: none;
+  font-family: var(--font-pixel); font-variant-ligatures: none; font-weight: 600; font-size: 14px;
+  transition: transform .2s var(--pop, ease);
+}
+.fb-pill:hover { transform: translateY(-2px); }
+
+/* Film strip between posts: square sprocket holes, faint, with a tiny paw in the middle */
+.film-divider { position: relative; height: 14px; }
+.film-divider::before {
+  content: ""; position: absolute; inset: 0; border-radius: 2px; opacity: .3;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 4px, var(--bg) 4px 10px, transparent 10px 14px) 0 50% / 100% 6px no-repeat,
+    var(--text-2);
+}
+.film-divider::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; translate: -50% -50%;
+  background: var(--bg) url(../assets/img/whimsy/paw.svg) center / 16px no-repeat; border-radius: 50%;
+}
 
 /* The feed: one window per milestone, newest first */
-.feed { display: grid; gap: 40px; }
+.feed { display: grid; gap: 24px; }
 .post:hover { transform: none; }   /* big posts do not hop on hover like the small cards do */
 .post__head { display: flex; align-items: center; gap: 12px; padding: 20px 24px 0; }
 .post__avatar { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; background: var(--placeholder); border: 1px solid var(--glass-border); }
@@ -255,12 +427,13 @@ a { color: var(--accent-text); }
 .post__title { font-family: var(--font-pixel); font-variant-ligatures: none; font-size: 24px; font-weight: 600; line-height: 1.3; color: var(--text); }
 .post__text { margin-top: 10px; color: var(--text); }
 .post__tags { margin: 16px 0 0; }
+.post__hashtags { margin-top: 10px; font-size: 13px; color: var(--text-3); overflow-wrap: anywhere; }
 
 /* The photo strip: photos sit side by side at the same height and keep their own shape (nothing is cropped).
    overflow-x: auto lets it scroll sideways; scroll-snap stops each swipe at the start of a photo. */
 .post__photos {
-  display: flex; gap: 10px; margin: 20px 0 0; padding: 0 24px 8px; list-style: none;
-  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; overscroll-behavior-x: contain;
+  display: flex; gap: 10px; margin: 0; padding: 0 0 8px; list-style: none;
+  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
   scrollbar-width: thin; scrollbar-color: var(--pink) transparent;
 }
 .post__photo { flex: none; scroll-snap-align: start; }
@@ -268,6 +441,29 @@ a { color: var(--accent-text); }
 /* A post with one photo shows it whole, as wide as the post allows */
 .post__photos--single .post__photo { flex: 0 1 auto; }
 .post__photos--single .post__photo img { width: auto; height: auto; max-width: 100%; max-height: 440px; }
+/* The viewfinder around the photos: four pink L-shaped corners (14px long, 2px thick, 10px in)
+   and a FRAME 0X/0Y label (added by js/site.js). pointer-events: none keeps the photos scrollable. */
+.post__frame { position: relative; margin: 20px 24px 0; }
+.post__frame--single { width: fit-content; max-width: calc(100% - 48px); }
+.post__frame--single .post__photos { padding-bottom: 0; }
+.post__frame::after {
+  --c: var(--pink);
+  content: ""; position: absolute; inset: 10px 10px 18px; pointer-events: none; z-index: 1;
+  background:
+    linear-gradient(var(--c), var(--c)) left top / 14px 2px, linear-gradient(var(--c), var(--c)) left top / 2px 14px,
+    linear-gradient(var(--c), var(--c)) right top / 14px 2px, linear-gradient(var(--c), var(--c)) right top / 2px 14px,
+    linear-gradient(var(--c), var(--c)) left bottom / 14px 2px, linear-gradient(var(--c), var(--c)) left bottom / 2px 14px,
+    linear-gradient(var(--c), var(--c)) right bottom / 14px 2px, linear-gradient(var(--c), var(--c)) right bottom / 2px 14px;
+  background-repeat: no-repeat;
+}
+.post__frame--single::after { inset: 10px; }
+.post__frame-label {
+  position: absolute; left: 18px; top: 18px; z-index: 1; pointer-events: none;
+  padding: 3px 8px; border-radius: 999px;
+  background: rgba(20, 13, 16, .6); border: 1px solid rgba(255, 255, 255, .2);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  font-family: var(--font-label); font-size: 10px; letter-spacing: .1em; color: #FAF4F6;
+}
 .post__foot {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px;
   padding: 14px 24px 22px; font-size: 13px; color: var(--text-3);
@@ -310,6 +506,34 @@ a { color: var(--accent-text); }
 .error .avatar { width: 128px; height: 128px; }
 .error h1 { font-size: 96px; }
 .error .lead { max-width: 440px; }
+
+
+/* ---------- Whimsy on every page ---------- */
+
+/* Floating sparkles in the page background (inside .bg, so decorative and behind everything) */
+.bg__sparkle {
+  position: absolute; width: 18px; height: 18px; opacity: 0;
+  background: var(--sparkle-1) center / contain no-repeat;
+  animation: sparkle-float 9s ease-in-out infinite;
+}
+.bg__sparkle--1 { left: 8%;  top: 24%; }
+.bg__sparkle--2 { left: 86%; top: 16%; width: 14px; height: 14px; background-image: var(--sparkle-2); animation-delay: -3s; animation-duration: 11s; }
+.bg__sparkle--3 { left: 72%; top: 70%; width: 22px; height: 22px; background-image: var(--sparkle-3); animation-delay: -6s; }
+.bg__sparkle--4 { left: 20%; top: 82%; width: 12px; height: 12px; background-image: var(--sparkle-2); animation-delay: -1.5s; animation-duration: 12s; }
+@keyframes sparkle-float {
+  0%, 100% { opacity: 0;  transform: translateY(0) scale(.6); }
+  25%, 75% { opacity: .8; }
+  50%      { opacity: 1;  transform: translateY(-36px) scale(1); }
+}
+
+/* The footer cat: sits on the footer's top edge, tail wagging (same sprite rules as the profile cat) */
+.footer { position: relative; }
+.footer-cat {
+  position: absolute; right: max(24px, 50% - 576px); bottom: 100%; width: 64px; aspect-ratio: 5 / 4;
+  pointer-events: none;
+  background: url(../assets/img/whimsy/cat-wag-sprite.svg) 0 0 / 600% 100% no-repeat;
+  animation: cat-wag 1.2s steps(6) infinite;
+}
 
 
 /* =====================================================================
@@ -375,6 +599,13 @@ a { color: var(--accent-text); }
   .window, .book__cover, .sticker, .chip, .log__icon { transition: none; }
   .window:hover, .book:hover .book__cover, .sticker:hover, .chip:hover, .log li:hover .log__icon { transform: none; }
   .eyebrow .px-icon, .loading__bar i, .loading__bar i:nth-child(9) { animation: none; }
+  /* The whimsy holds still: one cat frame and one camera frame, no twinkles, no hearts */
+  .fb-cat, .footer-cat { animation: none; background: url(../assets/img/whimsy/cat-still.svg) center / contain no-repeat; }
+  .fb-camera { animation: none; background: url(../assets/img/whimsy/camera-still.svg) center / contain no-repeat; }
+  .fb-spark, .bg__sparkle { animation: none; opacity: .7; }
+  .fb-head:hover .fb-cat__heart { animation: none; }
+  .fb-photos__grid img, .fb-pill { transition: none; }
+  .fb-photos__grid a:hover img, .fb-pill:hover { transform: none; }
 }
 
 
@@ -392,15 +623,15 @@ a { color: var(--accent-text); }
   .grid--work .stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
   .wins { grid-template-columns: minmax(0, 1fr); }
   .shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40px; }
-  /* Tablets and phones: one column, in social-app order. The profile card comes first, then the feed,
-     then the education, toolkit and learning cards. display: contents lets the side column's cards
-     join the main column, so "order" can move them below the feed. */
-  .profile { display: flex; flex-direction: column; gap: 32px; }
-  .profile__side { display: contents; }
-  .profile-card { order: 1; }
-  .feed { order: 2; }
-  .side-card { order: 3; }
+  .page--profile { padding-top: 40px; }
   .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Credentials: below 900px the details row and the sidebar stack under each other.
+   The sidebar comes after the feed and stops being sticky. */
+@media (max-width: 900px) {
+  .fb-details, .fb-main { grid-template-columns: minmax(0, 1fr); }
+  .fb-photos__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 760px) {
@@ -436,7 +667,20 @@ a { color: var(--accent-text); }
   .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 16px; }
   .feed { gap: 28px; }
   .post__head, .post__body, .post__foot { padding-left: 18px; padding-right: 18px; }
-  .post__photos { padding-inline: 18px; scroll-padding-inline: 18px; }
+  .post__frame { margin-inline: 18px; }
+  .post__frame--single { max-width: calc(100% - 36px); }
+  .page--profile { padding-top: 28px; gap: 24px; }
+  .fb-cover { height: 180px; }
+  .fb-cat { width: 92px; right: 18px; bottom: -11px; }
+  .fb-id { padding: 0 18px; gap: 4px 16px; }
+  .fb-id__photo { width: 112px; margin-top: -56px; }
+  .fb-id__text { flex-basis: 100%; padding-top: 10px; }
+  .fb-id__name { font-size: 32px; }
+  .fb-id__actions { padding-top: 14px; gap: 8px; }
+  .fb-id__actions .btn { padding: 10px 14px; font-size: 15px; }
+  .fb-bio { padding: 18px 18px 0; }
+  .fb-tabs { padding: 0 8px; }
+  .fb-tabs a { padding-inline: 12px; font-size: 15px; }
   .post__photo img { height: 240px; }
   .post__title { font-size: 20px; }
 
