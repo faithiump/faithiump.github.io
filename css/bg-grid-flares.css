@@ -1,0 +1,141 @@
+/* Grid + moving flares background for EVERY page (dark and light, colors come from css/theme.css).
+   Put the HTML below right after <body>. All pure CSS, no images. */
+
+/*
+<div class="bg" aria-hidden="true">
+  <div class="bg__flare bg__flare--1"></div>
+  <div class="bg__flare bg__flare--2"></div>
+  <div class="bg__flare bg__flare--3"></div>
+  <div class="bg__flare bg__flare--4"></div>
+  <div class="bg__streak bg__streak--1"></div>
+  <div class="bg__streak bg__streak--2"></div>
+  <div class="bg__grid"></div>
+</div>
+*/
+
+/* The page color comes from css/theme.css (var(--bg)). Load theme.css first. */
+
+.bg {
+  position: fixed; inset: 0; z-index: -1;
+  overflow: hidden; pointer-events: none;
+}
+
+/* Soft glowing blobs that drift slowly.
+   filter: blur() softens the element itself (not what is behind it), turning a flat oval into a glow.
+   will-change: transform tells the browser this will move, so it can prepare a smooth animation. */
+.bg__flare {
+  position: absolute; border-radius: 50%;
+  filter: blur(140px); will-change: transform;
+}
+.bg__flare--1 { width: 760px; height: 560px; left: 16%;  top: -4%;  background: var(--flare-1); opacity: var(--flare-1-o); animation: drift-a 28s ease-in-out infinite alternate; }
+.bg__flare--2 { width: 620px; height: 620px; right: -6%; top: 14%;  background: var(--flare-2); opacity: var(--flare-2-o); animation: drift-b 34s ease-in-out infinite alternate; }
+.bg__flare--3 { width: 700px; height: 640px; left: -10%; top: 52%;  background: var(--flare-3); opacity: var(--flare-3-o); animation: drift-c 40s ease-in-out infinite alternate; }
+.bg__flare--4 { width: 680px; height: 600px; right: 4%;  bottom: -8%; background: var(--flare-4); opacity: var(--flare-4-o); animation: drift-a 36s ease-in-out infinite alternate-reverse; }
+
+/* Thin light streaks that sweep across now and then */
+.bg__streak {
+  position: absolute; left: 0; width: 720px; height: 22px; border-radius: 50%;
+  background: var(--streak); filter: blur(34px); opacity: 0;
+  animation: sweep 22s linear infinite;
+}
+.bg__streak--1 { top: 22%; }
+.bg__streak--2 { top: 66%; animation-delay: -11s; }
+
+/* The grid: two sets of 1px lines, fading out toward the edges.
+   linear-gradient(color 1px, transparent 1px) paints a 1px line then nothing; background-size repeats it every 80px.
+   The second gradient is turned 90deg to make the vertical lines.
+   mask-image hides parts of an element: where the mask is black the grid shows, where it is transparent it fades out. */
+.bg__grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 80px 80px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 35%, #000 35%, transparent 85%);
+          mask-image: radial-gradient(ellipse at 50% 35%, #000 35%, transparent 85%);
+}
+
+/* @keyframes names an animation; "to" is where it ends. "alternate" (above) plays it forward then backward. */
+@keyframes drift-a { to { transform: translate3d(120px, 80px, 0) scale(1.08); } }
+@keyframes drift-b { to { transform: translate3d(-140px, 100px, 0) scale(1.12); } }
+@keyframes drift-c { to { transform: translate3d(100px, -90px, 0) scale(1.06); } }
+@keyframes sweep {
+  0%   { transform: translateX(-40vw) rotate(-24deg); opacity: 0; }
+  15%  { opacity: var(--streak-o); }
+  85%  { opacity: var(--streak-o); }
+  100% { transform: translateX(130vw) rotate(-24deg); opacity: 0; }
+}
+
+/* Phones: smaller grid, lighter blur (blur is expensive) */
+@media (max-width: 700px) {
+  .bg__flare { filter: blur(70px); }
+  .bg__flare--1 { width: 380px; height: 380px; }
+  .bg__flare--2 { width: 380px; height: 380px; }
+  .bg__flare--3 { width: 380px; height: 380px; }
+  .bg__flare--4 { width: 380px; height: 380px; }
+  .bg__grid { background-size: 48px 48px; }
+  .bg__streak { width: 420px; height: 16px; filter: blur(24px); }
+}
+
+/* People who ask for less motion get a still background */
+@media (prefers-reduced-motion: reduce) {
+  .bg__flare, .bg__streak { animation: none; }
+  .bg__streak { opacity: .25; }
+}
+
+/* ---------- Components used on the home page ---------- */
+
+/* Window card: calm dark glass with a pixel title bar */
+.window {
+  background: linear-gradient(180deg, var(--glass-top), var(--glass-bottom));
+  border: 1px solid var(--glass-border);
+  border-radius: 14px; overflow: hidden;
+  -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+  color: var(--text);
+}
+.window__bar {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 37px; padding: 0 14px;
+  background: var(--bar-bg);
+  font-family: "Silkscreen", monospace; font-size: 12px;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--text-2);
+}
+.window__dots { display: flex; gap: 6px; }
+.window__dots i { width: 10px; height: 10px; background: var(--icon-highlight); border: 1px solid var(--icon-outline); opacity: .9; }
+
+/* Buttons (used on <a> links and <button>s).
+   inline-flex lets the button sit in a line of text but still center its own contents. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border-radius: 10px; font-family: "Pixelify Sans", sans-serif; font-variant-ligatures: none;
+  font-weight: 600; font-size: 18px; line-height: 1.2; padding: 14px 22px;
+  text-decoration: none; cursor: pointer;
+  /* transition animates a change (here: hover) over a short time instead of jumping */
+  transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+.btn--primary   { background: var(--pink); color: var(--ink); border: 0; box-shadow: 0 8px 24px rgba(232, 120, 154, .35); }
+.btn--secondary { background: transparent; color: var(--text); border: 1.5px solid var(--btn2-border); }
+.btn--primary:hover   { box-shadow: 0 10px 30px rgba(232, 120, 154, .5); transform: translateY(-1px); }
+.btn--secondary:hover { background: var(--placeholder); transform: translateY(-1px); }
+@media (prefers-reduced-motion: reduce) { .btn, .btn:hover { transition: none; transform: none; } }
+
+/* Skill chip */
+.chip {
+  border: 1px solid var(--glass-border); border-radius: 8px; padding: 6px 12px;
+  background: linear-gradient(180deg, var(--glass-top), var(--glass-bottom));
+  color: var(--text);
+}
+
+/* Headings: serif for the big titles, pixel for labels */
+h1, .section-title {
+  font-family: "DM Serif Display", serif; font-weight: 400;
+  letter-spacing: -.01em; line-height: 1.08; color: var(--text);
+}
+.pixel { font-family: "Pixelify Sans", sans-serif; font-variant-ligatures: none; }
+
+/* @supports checks whether the browser understands a CSS feature.
+   Browsers without backdrop-filter get a solid card so text stays readable */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .window { background: var(--bg); }
+}

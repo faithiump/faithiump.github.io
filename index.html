@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>unfated.exe | Deanne Faith Pandes</title>
+  <meta name="description" content="Deanne Faith Pandes: fourth-year BS Information Technology student at CSPC, co-founder of Team Hauers, and Wattys 2026 Grand Prize winner writing as Athena Fedin.">
+  <meta property="og:title" content="unfated.exe | Deanne Faith Pandes">
+  <meta property="og:description" content="Deanne Faith Pandes: fourth-year BS Information Technology student at CSPC, co-founder of Team Hauers, and Wattys 2026 Grand Prize winner writing as Athena Fedin.">
+  <meta property="og:image" content="https://faithiump.github.io/assets/img/landing-portrait.png">
+  <meta property="og:url" content="https://faithiump.github.io/">
+  <meta property="og:type" content="website">
+  <!-- Tells the browser this page supports both color schemes -->
+  <meta name="color-scheme" content="dark light">
+  <!-- Browser-tab icon: the avatar's head, no box. The PNG is for browsers that can't use SVG icons. -->
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;500;600;700&family=Pixelify+Sans:wght@400..700&family=Silkscreen&display=swap" rel="stylesheet">
+  <!-- Runs before the page is drawn: if you picked a mode with the toggle before, use it right away (no flash of the wrong mode) -->
+  <script>try { var saved = localStorage.getItem("theme"); if (saved) document.documentElement.dataset.theme = saved; } catch (e) {}</script>
+  <!-- Scroll animations: hide the [data-reveal] elements only if motion is OK.
+       If site.js never runs, the "load" check shows everything again so nothing stays hidden. -->
+  <script>
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("js-reveal");
+      window.addEventListener("load", function () { if (!window.revealReady) document.documentElement.classList.remove("js-reveal"); });
+    }
+  </script>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/bg-grid-flares.css">
+  <link rel="stylesheet" href="css/site.css">
+  <!-- defer: download the script now, run it after the page is built -->
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Background: glowing flares, light streaks and the grid. Decorative, so hidden from screen readers. -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg__flare bg__flare--1"></div>
+    <div class="bg__flare bg__flare--2"></div>
+    <div class="bg__flare bg__flare--3"></div>
+    <div class="bg__flare bg__flare--4"></div>
+    <div class="bg__streak bg__streak--1"></div>
+    <div class="bg__streak bg__streak--2"></div>
+    <div class="bg__grid"></div>
+  </div>
+
+  <header class="nav" data-nav>
+    <nav class="nav__bar" aria-label="Main">
+      <a class="nav__logo" href="index.html" aria-label="unfated.exe, home">
+        <span class="avatar avatar--logo" aria-hidden="true">
+          <img src="assets/img/logo-open.svg" alt="" width="48" height="48">
+          <img class="avatar__blink" src="assets/img/logo-blink.svg" alt="" width="48" height="48">
+        </span>
+      </a>
+      <button class="nav__menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" data-menu-btn>
+        <span class="sr-only">Menu</span>
+        <svg viewBox="0 0 22 18" aria-hidden="true" focusable="false"><rect y="0" width="22" height="3"/><rect y="7.5" width="22" height="3"/><rect y="15" width="22" height="3"/></svg>
+      </button>
+      <ul class="nav__links" id="nav-links">
+          <li><a href="work.html">Work</a></li>
+          <li><a href="writing.html">Writing</a></li>
+          <li><a href="credentials.html">Credentials</a></li>
+          <li><a href="awards.html">Awards</a></li>
+          <li><a href="leadership.html">Leadership</a></li>
+          <li><a class="btn btn--primary" href="contact.html">Contact me</a></li>
+      </ul>
+      <button class="nav__theme" type="button" aria-label="Switch to light mode" data-theme-btn hidden>
+        <svg class="nav__theme-sun" viewBox="0 0 11 11" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path class="px-outline" d="M5 0h1v2H5zM5 9h1v2H5zM0 5h2v1H0zM9 5h2v1H9zM1 1h1v1H1zM9 1h1v1H9zM1 9h1v1H1zM9 9h1v1H9z"/><path fill="#E8789A" d="M4 3h3v1H4zM3 4h5v3H3zM4 7h3v1H4z"/></svg>
+        <svg class="nav__theme-moon" viewBox="0 0 10 10" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="#E8789A" d="M3 0h4v1H3zM2 1h3v1H2zM1 2h3v3H1zM1 5h4v1H1zM1 6h5v1H1zM2 7h7v1H2zM3 8h5v1H3z"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="container hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow" data-reveal><svg class="px-icon" viewBox="0 0 15 13" width="30" height="26" aria-hidden="true" focusable="false"><path fill="#E8789A" d="M7 2h1v1h-1zM7 3h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM5 5h1v1h-1zM9 5h1v1h-1zM3 6h2v1h-2zM10 6h2v1h-2zM5 7h1v1h-1zM9 7h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM7 9h1v1h-1zM7 10h1v1h-1z"/><path class="px-outline" d="M7 0h1v1h-1zM7 1h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM5 4h1v1h-1zM9 4h1v1h-1zM3 5h2v1h-2zM10 5h2v1h-2zM0 6h3v1h-3zM12 6h3v1h-3zM3 7h2v1h-2zM10 7h2v1h-2zM5 8h1v1h-1zM9 8h1v1h-1zM6 9h1v1h-1zM8 9h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM7 11h1v1h-1zM7 12h1v1h-1z"/><path class="px-highlight" d="M7 4h1v1h-1zM6 5h3v1h-3zM5 6h5v1h-5zM6 7h3v1h-3zM7 8h1v1h-1z"/></svg>Hi, I'm Deanne Faith Pandes</p>
+        <h1 id="hero-title" data-reveal>I build software and write thrillers.</h1>
+        <p class="lead" data-reveal>Fourth-year BS Information Technology student at CSPC, co-founder of Team Hauers, the team behind GiYA, and a Wattys 2026 winner writing Tagalog thrillers as Athena Fedin.</p>
+        <div class="btn-row" data-reveal>
+          <a class="btn btn--primary" href="work.html">See my work</a>
+          <a class="btn btn--secondary" href="assets/cv-web.pdf" download>Download my CV</a>
+        </div>
+        <p class="loading" data-reveal>
+          <span class="loading__bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-empty"></i><i class="is-empty"></i></span>
+          Open to OJT and internships
+        </p>
+      </div>
+      <figure class="hero__photo" data-reveal>
+        <!-- <picture> offers the small WebP file first and falls back to PNG for older browsers -->
+        <picture>
+          <source srcset="assets/img/landing-portrait.webp" type="image/webp">
+          <img src="assets/img/landing-portrait.png" alt="Deanne Faith Pandes seated on a stool inside a pink bubble" width="900" height="1252" fetchpriority="high">
+        </picture>
+        <figcaption><svg class="px-icon" viewBox="0 0 16 13" width="27" height="22" aria-hidden="true" focusable="false"><path fill="#E8789A" d="M3 2h3v1h-3zM9 2h3v1h-3zM2 3h1v1h-1zM5 3h2v1h-2zM8 3h5v1h-5zM2 4h1v1h-1zM4 4h9v1h-9zM2 5h11v1h-11zM2 6h10v1h-10zM3 7h8v1h-8zM4 8h6v1h-6zM5 9h4v1h-4zM6 10h2v1h-2z"/><path fill="#955B6B" d="M12 6h1v1h-1zM11 7h1v1h-1zM10 8h1v1h-1zM9 9h1v1h-1zM8 10h1v1h-1zM7 11h1v1h-1z"/><path class="px-outline" d="M3 1h3v1h-3zM9 1h3v1h-3zM2 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM12 2h1v1h-1zM1 3h1v1h-1zM7 3h1v1h-1zM13 3h1v1h-1zM1 4h1v1h-1zM13 4h1v1h-1zM1 5h1v1h-1zM13 5h1v1h-1zM1 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM12 7h1v1h-1zM3 8h1v1h-1zM11 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM5 10h1v1h-1zM9 10h1v1h-1zM6 11h1v1h-1zM8 11h1v1h-1zM7 12h1v1h-1z"/><path class="px-highlight" d="M3 3h2v1h-2zM3 4h1v1h-1z"/></svg>Writer by night. Builder by day.</figcaption>
+      </figure>
+    </section>
+
+    <section class="container home-section" aria-labelledby="building-title">
+      <div class="title-row section-title-row" data-reveal><svg class="px-icon" viewBox="0 0 12 16" width="29" height="38" aria-hidden="true" focusable="false"><path fill="#E8789A" d="M1 2h1v1h-1zM1 3h2v1h-2zM1 4h3v1h-3zM1 5h4v1h-4zM1 6h5v1h-5zM1 7h6v1h-6zM1 8h7v1h-7zM1 9h4v1h-4zM1 10h2v1h-2zM4 10h2v1h-2zM1 11h1v1h-1zM5 11h2v1h-2zM5 12h2v1h-2zM6 13h2v1h-2zM6 14h2v1h-2z"/><path class="px-outline" d="M0 0h1v1h-1zM0 1h2v1h-2zM0 2h1v1h-1zM2 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM5 5h1v1h-1zM0 6h1v1h-1zM6 6h1v1h-1zM0 7h1v1h-1zM7 7h1v1h-1zM0 8h1v1h-1zM8 8h1v1h-1zM0 9h1v1h-1zM5 9h5v1h-5zM0 10h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM0 11h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM7 11h1v1h-1zM0 12h2v1h-2zM4 12h1v1h-1zM7 12h1v1h-1zM0 13h1v1h-1zM5 13h1v1h-1zM8 13h1v1h-1zM5 14h1v1h-1zM8 14h1v1h-1zM6 15h2v1h-2z"/></svg><h2 class="section-title" id="building-title">What we're building</h2></div>
+      <div class="grid grid--work">
+      <article class="window" data-reveal aria-labelledby="giya-card-title">
+        <div class="window__bar"><span>giya_casestudy.exe</span><span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="window__body window__body--roomy">
+          <div class="placeholder placeholder--wide" data-reveal>GiYA concept screens coming soon</div>
+          <h3 class="card-title card-title--big" id="giya-card-title">GiYA by Team Hauers</h3>
+          <p class="card-sub">Co-Founder, Strategy &amp; Partnerships Lead. I pitch GiYA on hackathon and startup stages.</p>
+          <p class="card-text">GiYA is an AI-powered web app we're planning, to help Grade 12 students in Camarines Sur choose college programs and scholarships, check what they qualify for, and turn every requirement into a dated checklist. It is in development and not launched yet.</p>
+          <ul class="stickers" aria-label="Awards with GiYA">
+            <li class="sticker sticker--win"><svg class="px-icon" viewBox="0 0 15 13" width="30" height="26" aria-hidden="true" focusable="false"><path fill="#E8789A" d="M5 1h5v1h-5zM5 2h5v1h-5zM5 3h5v1h-5zM5 4h5v1h-5zM5 5h5v1h-5zM5 6h5v1h-5zM6 7h3v1h-3zM7 8h1v1h-1zM7 9h1v1h-1z"/><path fill="#955B6B" d="M10 1h1v1h-1zM10 2h1v1h-1zM10 3h1v1h-1zM10 4h1v1h-1zM10 5h1v1h-1zM10 6h1v1h-1zM9 7h1v1h-1zM8 8h1v1h-1zM8 9h1v1h-1z"/><path fill="#C18396" d="M5 11h6v1h-6z"/><path class="px-outline" d="M3 0h9v1h-9zM1 1h3v1h-3zM11 1h3v1h-3zM0 2h1v1h-1zM3 2h1v1h-1zM11 2h1v1h-1zM14 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM2 5h3v1h-3zM11 5h2v1h-2zM4 6h1v1h-1zM11 6h1v1h-1zM5 7h1v1h-1zM10 7h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM6 9h1v1h-1zM9 9h1v1h-1zM5 10h6v1h-6zM4 11h1v1h-1zM11 11h1v1h-1zM4 12h8v1h-8z"/><path class="px-highlight" d="M4 1h1v1h-1zM4 2h1v1h-1zM4 3h1v1h-1zM4 4h1v1h-1z"/></svg>Ibalong Hackathon: 1st + 5 special awards</li>
+            <li class="sticker sticker--win"><svg class="px-icon" viewBox="0 0 15 13" width="30" height="26" aria-hidden="true" focusable="false"><path fill="#E8789A" d="M5 1h5v1h-5zM5 2h5v1h-5zM5 3h5v1h-5zM5 4h5v1h-5zM5 5h5v1h-5zM5 6h5v1h-5zM6 7h3v1h-3zM7 8h1v1h-1zM7 9h1v1h-1z"/><path fill="#955B6B" d="M10 1h1v1h-1zM10 2h1v1h-1zM10 3h1v1h-1zM10 4h1v1h-1zM10 5h1v1h-1zM10 6h1v1h-1zM9 7h1v1h-1zM8 8h1v1h-1zM8 9h1v1h-1z"/><path fill="#C18396" d="M5 11h6v1h-6z"/><path class="px-outline" d="M3 0h9v1h-9zM1 1h3v1h-3zM11 1h3v1h-3zM0 2h1v1h-1zM3 2h1v1h-1zM11 2h1v1h-1zM14 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM2 5h3v1h-3zM11 5h2v1h-2zM4 6h1v1h-1zM11 6h1v1h-1zM5 7h1v1h-1zM10 7h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM6 9h1v1h-1zM9 9h1v1h-1zM5 10h6v1h-6zM4 11h1v1h-1zM11 11h1v1h-1zM4 12h8v1h-8z"/><path class="px-highlight" d="M4 1h1v1h-1zM4 2h1v1h-1zM4 3h1v1h-1zM4 4h1v1h-1z"/></svg>T&Uacute;KAD 2nd Place</li>
+            <li class="sticker sticker--place"><svg class="px-icon" viewBox="0 0 15 13" width="30" height="26" aria-hidden="true" focusable="false"><path fill="#E8789A" d="M5 1h5v1h-5zM5 2h5v1h-5zM5 3h5v1h-5zM5 4h5v1h-5zM5 5h5v1h-5zM5 6h5v1h-5zM6 7h3v1h-3zM7 8h1v1h-1zM7 9h1v1h-1z"/><path fill="#955B6B" d="M10 1h1v1h-1zM10 2h1v1h-1zM10 3h1v1h-1zM10 4h1v1h-1zM10 5h1v1h-1zM10 6h1v1h-1zM9 7h1v1h-1zM8 8h1v1h-1zM8 9h1v1h-1z"/><path fill="#C18396" d="M5 11h6v1h-6z"/><path class="px-outline" d="M3 0h9v1h-9zM1 1h3v1h-3zM11 1h3v1h-3zM0 2h1v1h-1zM3 2h1v1h-1zM11 2h1v1h-1zM14 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM2 5h3v1h-3zM11 5h2v1h-2zM4 6h1v1h-1zM11 6h1v1h-1zM5 7h1v1h-1zM10 7h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM6 9h1v1h-1zM9 9h1v1h-1zM5 10h6v1h-6zM4 11h1v1h-1zM11 11h1v1h-1zM4 12h8v1h-8z"/><path class="px-highlight" d="M4 1h1v1h-1zM4 2h1v1h-1zM4 3h1v1h-1zM4 4h1v1h-1z"/></svg>PSC XI Top 10 Finalist</li>
+          </ul>
+          <a class="btn btn--primary" href="giya.html">Read the case study</a>
+        </div>
+      </article>
+      <div class="stack">
+      <aside class="window" data-reveal>
+        <div class="window__bar"><span>giya_in_numbers.txt</span><span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="window__body">
+          <div class="stats">
+            <div class="stat"><span class="stat__num">4Ms</span><p>Match, Measure, Meet, Move: the journey GiYA is designed to guide</p></div>
+            <div class="stat"><span class="stat__num">26,000</span><p>Grade 12 students in Camarines Sur who plan to go to college</p></div>
+            <div class="stat"><span class="stat__num">3 wins</span><p>across hackathons and startup challenges, August to October 2026</p></div>
+          </div>
+        </div>
+      </aside>
+      <aside class="window" data-reveal>
+        <div class="window__bar"><span>this_portfolio.exe</span><span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="window__body">
+          <div class="placeholder placeholder--small" data-reveal>Screenshot coming soon</div>
+          <p>This site. Designed in Figma with a pixel design system, built with HTML, CSS and JavaScript, and hosted on GitHub Pages.</p>
+        </div>
+      </aside>
+      </div>
+    </div>
+      <a class="btn btn--secondary see-all" data-reveal href="work.html">See all projects</a>
+    </section>
+
+    <section class="container home-section" aria-labelledby="cred-title">
+      <div class="title-row section-title-row" data-reveal><svg class="px-icon" viewBox="0 0 15 11" width="52" height="38" aria-hidden="true" focusable="false"><path fill="#C18396" d="M2 9h4v1h-4zM9 9h4v1h-4z"/><path class="px-outline" d="M2 0h3v1h-3zM10 0h3v1h-3zM1 1h1v1h-1zM5 1h2v1h-2zM8 1h2v1h-2zM13 1h1v1h-1zM1 2h1v1h-1zM3 2h2v1h-2zM7 2h1v1h-1zM10 2h2v1h-2zM13 2h1v1h-1zM1 3h1v1h-1zM7 3h1v1h-1zM13 3h1v1h-1zM1 4h1v1h-1zM3 4h3v1h-3zM7 4h1v1h-1zM9 4h3v1h-3zM13 4h1v1h-1zM1 5h1v1h-1zM7 5h1v1h-1zM13 5h1v1h-1zM1 6h1v1h-1zM3 6h2v1h-2zM7 6h1v1h-1zM10 6h2v1h-2zM13 6h1v1h-1zM1 7h1v1h-1zM7 7h1v1h-1zM13 7h1v1h-1zM1 8h5v1h-5zM7 8h1v1h-1zM9 8h5v1h-5zM1 9h1v1h-1zM6 9h3v1h-3zM13 9h1v1h-1zM2 10h5v1h-5zM8 10h5v1h-5z"/><path class="px-highlight" d="M2 1h3v1h-3zM10 1h3v1h-3zM2 2h1v1h-1zM5 2h2v1h-2zM8 2h2v1h-2zM12 2h1v1h-1zM2 3h5v1h-5zM8 3h5v1h-5zM2 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM12 4h1v1h-1zM2 5h5v1h-5zM8 5h5v1h-5zM2 6h1v1h-1zM5 6h2v1h-2zM8 6h2v1h-2zM12 6h1v1h-1zM2 7h5v1h-5zM8 7h5v1h-5zM6 8h1v1h-1zM8 8h1v1h-1z"/></svg><h2 class="section-title" id="cred-title">Credentials</h2></div>
+      <div class="grid grid--3">
+      <article class="window" data-reveal>
+        <div class="window__bar"><span>education.txt</span><span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="window__body">
+          <h3 class="card-title">BS Information Technology</h3>
+          <p class="card-sub">Camarines Sur Polytechnic Colleges</p>
+          <p class="card-meta">Fourth-year student</p>
+          <p class="card-text">Hands-on with web, mobile and database projects, and pitching our startup, GiYA.</p>
+        </div>
+      </article>
+      <article class="window" data-reveal>
+        <div class="window__bar"><span>toolkit.txt</span><span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="window__body">
+          <h3 class="card-title">What I build with</h3>
+          <p class="card-sub">Web, design and documentation</p>
+          <p class="card-meta">Tools I use now</p>
+          <p class="card-text">HTML, CSS, JavaScript, MySQL, Android Studio, Git and GitHub, Figma, Canva, Illustrator.</p>
+        </div>
+      </article>
+      <article class="window" data-reveal>
+        <div class="window__bar"><span>learning_now.txt</span><span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="window__body">
+          <h3 class="card-title">What I am learning</h3>
+          <p class="card-sub">Next on my list</p>
+          <p class="card-meta">In progress</p>
+          <p class="card-text">JavaScript in depth, TypeScript, React, Supabase, Python and web accessibility.</p>
+        </div>
+      </article>
+    </div>
+      <a class="btn btn--secondary see-all" data-reveal href="credentials.html">See all credentials</a>
+    </section>
+
+    <section class="container home-section wins" aria-labelledby="wins-title" style="margin-bottom: 120px">
+      <div>
+        <div class="title-row section-title-row" data-reveal><svg class="px-icon" viewBox="0 0 15 13" width="44" height="38" aria-hidden="true" focusable="false"><path fill="#E8789A" d="M5 1h5v1h-5zM5 2h5v1h-5zM5 3h5v1h-5zM5 4h5v1h-5zM5 5h5v1h-5zM5 6h5v1h-5zM6 7h3v1h-3zM7 8h1v1h-1zM7 9h1v1h-1z"/><path fill="#955B6B" d="M10 1h1v1h-1zM10 2h1v1h-1zM10 3h1v1h-1zM10 4h1v1h-1zM10 5h1v1h-1zM10 6h1v1h-1zM9 7h1v1h-1zM8 8h1v1h-1zM8 9h1v1h-1z"/><path fill="#C18396" d="M5 11h6v1h-6z"/><path class="px-outline" d="M3 0h9v1h-9zM1 1h3v1h-3zM11 1h3v1h-3zM0 2h1v1h-1zM3 2h1v1h-1zM11 2h1v1h-1zM14 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM2 5h3v1h-3zM11 5h2v1h-2zM4 6h1v1h-1zM11 6h1v1h-1zM5 7h1v1h-1zM10 7h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM6 9h1v1h-1zM9 9h1v1h-1zM5 10h6v1h-6zM4 11h1v1h-1zM11 11h1v1h-1zM4 12h8v1h-8z"/><path class="px-highlight" d="M4 1h1v1h-1zM4 2h1v1h-1zM4 3h1v1h-1zM4 4h1v1h-1z"/></svg><h2 class="section-title" id="wins-title">Wins in 2026</h2></div>
+        <p class="lead" data-reveal>Three startup stages and a writing prize, all in 2026. Newest first.</p>
+        <a class="btn btn--secondary" href="awards.html">See all awards</a>
+      </div>
+      <div class="window" data-reveal>
+        <div class="window__bar"><span>achievements.log</span><span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="window__body window__body--roomy">
+          <ol class="log" reversed>
+            <li>
+              <span class="log__icon"><svg class="px-icon" viewBox="0 0 15 13" width="46" height="40" aria-hidden="true" focusable="false"><path fill="#E8789A" d="M5 1h5v1h-5zM5 2h5v1h-5zM5 3h5v1h-5zM5 4h5v1h-5zM5 5h5v1h-5zM5 6h5v1h-5zM6 7h3v1h-3zM7 8h1v1h-1zM7 9h1v1h-1z"/><path fill="#955B6B" d="M10 1h1v1h-1zM10 2h1v1h-1zM10 3h1v1h-1zM10 4h1v1h-1zM10 5h1v1h-1zM10 6h1v1h-1zM9 7h1v1h-1zM8 8h1v1h-1zM8 9h1v1h-1z"/><path fill="#C18396" d="M5 11h6v1h-6z"/><path class="px-outline" d="M3 0h9v1h-9zM1 1h3v1h-3zM11 1h3v1h-3zM0 2h1v1h-1zM3 2h1v1h-1zM11 2h1v1h-1zM14 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM2 5h3v1h-3zM11 5h2v1h-2zM4 6h1v1h-1zM11 6h1v1h-1zM5 7h1v1h-1zM10 7h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM6 9h1v1h-1zM9 9h1v1h-1zM5 10h6v1h-6zM4 11h1v1h-1zM11 11h1v1h-1zM4 12h8v1h-8z"/><path class="px-highlight" d="M4 1h1v1h-1zM4 2h1v1h-1zM4 3h1v1h-1zM4 4h1v1h-1z"/></svg></span>
+              <div>
+                <time class="log__date" datetime="2026-12-02">December 2, 2026</time>
+                <h3 class="log__title">The Wattys 2026</h3>
+                <p class="log__text">Grand Prize, Mystery, Action &amp; Thriller (Tagalog)</p>
+              </div>
+            </li>
+            <li>
+              <span class="log__icon"><svg class="px-icon" viewBox="0 0 15 13" width="46" height="40" aria-hidden="true" focusable="false"><path fill="#E8789A" d="M5 1h5v1h-5zM5 2h5v1h-5zM5 3h5v1h-5zM5 4h5v1h-5zM5 5h5v1h-5zM5 6h5v1h-5zM6 7h3v1h-3zM7 8h1v1h-1zM7 9h1v1h-1z"/><path fill="#955B6B" d="M10 1h1v1h-1zM10 2h1v1h-1zM10 3h1v1h-1zM10 4h1v1h-1zM10 5h1v1h-1zM10 6h1v1h-1zM9 7h1v1h-1zM8 8h1v1h-1zM8 9h1v1h-1z"/><path fill="#C18396" d="M5 11h6v1h-6z"/><path class="px-outline" d="M3 0h9v1h-9zM1 1h3v1h-3zM11 1h3v1h-3zM0 2h1v1h-1zM3 2h1v1h-1zM11 2h1v1h-1zM14 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM2 5h3v1h-3zM11 5h2v1h-2zM4 6h1v1h-1zM11 6h1v1h-1zM5 7h1v1h-1zM10 7h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM6 9h1v1h-1zM9 9h1v1h-1zM5 10h6v1h-6zM4 11h1v1h-1zM11 11h1v1h-1zM4 12h8v1h-8z"/><path class="px-highlight" d="M4 1h1v1h-1zM4 2h1v1h-1zM4 3h1v1h-1zM4 4h1v1h-1z"/></svg></span>
+              <div>
+                <time class="log__date" datetime="2026-10-22">October 22, 2026</time>
+                <h3 class="log__title">Philippine Startup Challenge XI</h3>
+                <p class="log__text">Regional Top 10 Finalist with GiYA</p>
+              </div>
+            </li>
+            <li>
+              <span class="log__icon"><svg class="px-icon" viewBox="0 0 15 13" width="46" height="40" aria-hidden="true" focusable="false"><path fill="#E8789A" d="M5 1h5v1h-5zM5 2h5v1h-5zM5 3h5v1h-5zM5 4h5v1h-5zM5 5h5v1h-5zM5 6h5v1h-5zM6 7h3v1h-3zM7 8h1v1h-1zM7 9h1v1h-1z"/><path fill="#955B6B" d="M10 1h1v1h-1zM10 2h1v1h-1zM10 3h1v1h-1zM10 4h1v1h-1zM10 5h1v1h-1zM10 6h1v1h-1zM9 7h1v1h-1zM8 8h1v1h-1zM8 9h1v1h-1z"/><path fill="#C18396" d="M5 11h6v1h-6z"/><path class="px-outline" d="M3 0h9v1h-9zM1 1h3v1h-3zM11 1h3v1h-3zM0 2h1v1h-1zM3 2h1v1h-1zM11 2h1v1h-1zM14 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM2 5h3v1h-3zM11 5h2v1h-2zM4 6h1v1h-1zM11 6h1v1h-1zM5 7h1v1h-1zM10 7h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM6 9h1v1h-1zM9 9h1v1h-1zM5 10h6v1h-6zM4 11h1v1h-1zM11 11h1v1h-1zM4 12h8v1h-8z"/><path class="px-highlight" d="M4 1h1v1h-1zM4 2h1v1h-1zM4 3h1v1h-1zM4 4h1v1h-1z"/></svg></span>
+              <div>
+                <time class="log__date" datetime="2026-09-09">September 9 to 10, 2026</time>
+                <h3 class="log__title">T&Uacute;KAD: CSPC Innovation Summit 2026</h3>
+                <p class="log__text">2nd Place, Pitching Competition, with GiYA</p>
+              </div>
+            </li>
+            <li>
+              <span class="log__icon"><svg class="px-icon" viewBox="0 0 15 13" width="46" height="40" aria-hidden="true" focusable="false"><path fill="#E8789A" d="M5 1h5v1h-5zM5 2h5v1h-5zM5 3h5v1h-5zM5 4h5v1h-5zM5 5h5v1h-5zM5 6h5v1h-5zM6 7h3v1h-3zM7 8h1v1h-1zM7 9h1v1h-1z"/><path fill="#955B6B" d="M10 1h1v1h-1zM10 2h1v1h-1zM10 3h1v1h-1zM10 4h1v1h-1zM10 5h1v1h-1zM10 6h1v1h-1zM9 7h1v1h-1zM8 8h1v1h-1zM8 9h1v1h-1z"/><path fill="#C18396" d="M5 11h6v1h-6z"/><path class="px-outline" d="M3 0h9v1h-9zM1 1h3v1h-3zM11 1h3v1h-3zM0 2h1v1h-1zM3 2h1v1h-1zM11 2h1v1h-1zM14 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM2 5h3v1h-3zM11 5h2v1h-2zM4 6h1v1h-1zM11 6h1v1h-1zM5 7h1v1h-1zM10 7h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM6 9h1v1h-1zM9 9h1v1h-1zM5 10h6v1h-6zM4 11h1v1h-1zM11 11h1v1h-1zM4 12h8v1h-8z"/><path class="px-highlight" d="M4 1h1v1h-1zM4 2h1v1h-1zM4 3h1v1h-1zM4 4h1v1h-1z"/></svg></span>
+              <div>
+                <time class="log__date" datetime="2026-08-12">August 12 to 13, 2026</time>
+                <h3 class="log__title">Heroes of Innovation: Ibalong Festival Hackathon 2026</h3>
+                <p class="log__text">1st Place, Bantong Track, and all 5 special awards, with GiYA</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Deanne Faith S. Pandes</p>
+      <p>Pixel icons drawn for this site. Avatar pixel art by Renzzo.</p>
+    </div>
+  </footer>
+</body>
+</html>

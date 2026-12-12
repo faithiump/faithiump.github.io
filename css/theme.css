@@ -1,0 +1,236 @@
+/* =====================================================================
+   theme.css: colors, fonts and the nav. Load this FIRST on every page,
+   then css/bg-grid-flares.css, then css/site.css.
+
+   Dark is the default. Light turns on when the device is set to light
+   mode, or when <html data-theme="light"> is set.
+   <html data-theme="dark"> forces dark.
+   ===================================================================== */
+
+/* CSS custom properties ("variables") are named values that start with --.
+   We define them once on :root (the <html> element) and use them anywhere with var(--name).
+   Changing a variable here changes every component that uses it. */
+:root {
+  /* brand colors (same in both modes) */
+  --ink: #241B1E; --cocoa: #473238; --mauve: #955B6B; --rose: #C18396;
+  --pink: #E8789A; --blush: #E6D2DA; --paper: #FAF4F6;
+  --wattys-blue: #B8C6F1;
+
+  /* font families (Google Fonts, loaded in each page's <head>) */
+  --font-serif: "DM Serif Display", Georgia, serif;
+  --font-pixel: "Pixelify Sans", system-ui, sans-serif;
+  --font-label: "Silkscreen", ui-monospace, monospace;
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* DARK (default) */
+  --bg: #1A1215;
+  --text: #FAF4F6;          /* main text */
+  --text-2: #E6D2DA;        /* secondary text, nav links */
+  --text-3: #C18396;        /* small muted text */
+  --accent-text: #E8789A;   /* pink text: eyebrow, numbers, active nav link */
+  --nav-bg: rgba(26, 18, 21, .55);
+  --nav-border: rgba(255, 255, 255, .12);
+  --menu-bg: rgba(26, 18, 21, .88);         /* the open mobile menu panel */
+  --divider: rgba(255, 255, 255, .12);      /* thin lines between menu items */
+  --pill-bg: rgba(255, 255, 255, .08);
+  --pill-border: rgba(255, 255, 255, .20);
+  --pill-shadow: 0 4px 16px rgba(0, 0, 0, .25);
+  --glass-top: rgba(255, 255, 255, .09);
+  --glass-bottom: rgba(255, 255, 255, .03);
+  --glass-border: rgba(255, 255, 255, .16);
+  --glass-shadow: 0 18px 40px rgba(0, 0, 0, .35);
+  --glass-highlight: rgba(255, 255, 255, .10);
+  --bar-bg: rgba(232, 120, 154, .14);       /* window title bar */
+  --btn2-border: rgba(255, 255, 255, .40);  /* outlined button */
+  --placeholder: rgba(255, 255, 255, .07);  /* grey placeholder boxes */
+  --footer-bg: rgba(0, 0, 0, .28);
+  --grid-line: rgba(255, 255, 255, .07);
+  --flare-1: #E8789A; --flare-1-o: .32;
+  --flare-2: #C18396; --flare-2-o: .22;
+  --flare-3: #955B6B; --flare-3-o: .36;
+  --flare-4: #E8789A; --flare-4-o: .22;
+  --streak: #FFD6E2; --streak-o: .5;
+  /* pixel icon colors: icons are inline SVG; their outline layer has class="px-outline" and their highlight layer class="px-highlight" */
+  --icon-outline: #E6D2DA;    /* the "blush" layer */
+  --icon-highlight: #FAF4F6;  /* the "paper" layer */
+  /* a soft light rim + pink glow so the dark hair of the pixel logo stands out on the dark nav */
+  --logo-glow: drop-shadow(0 0 1px rgba(250, 244, 246, .7)) drop-shadow(0 2px 10px rgba(232, 120, 154, .55));
+  --glass-border-hover: rgba(232, 120, 154, .55);   /* card border when you hover it */
+  /* color-scheme tells the browser which built-in colors to use (scrollbars, form controls) */
+  color-scheme: dark;
+}
+
+/* LIGHT: same rules written twice on purpose (one for the device setting, one for the manual switch).
+   @media (prefers-color-scheme: light) is true when the phone or computer is set to light mode.
+   :not([data-theme="dark"]) lets <html data-theme="dark"> override the device. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #FAF4F6; --text: #241B1E; --text-2: #473238; --text-3: #955B6B; --accent-text: #B8315F;
+    --nav-bg: rgba(255, 255, 255, .62); --nav-border: rgba(71, 50, 56, .12);
+    --menu-bg: rgba(250, 244, 246, .9); --divider: rgba(71, 50, 56, .14);
+    --pill-bg: rgba(255, 255, 255, .60); --pill-border: rgba(149, 91, 107, .40); --pill-shadow: 0 4px 16px rgba(71, 50, 56, .12);
+    --glass-top: rgba(255, 255, 255, .78); --glass-bottom: rgba(255, 255, 255, .50);
+    --glass-border: rgba(149, 91, 107, .32); --glass-shadow: 0 18px 40px rgba(71, 50, 56, .14); --glass-highlight: rgba(255, 255, 255, .80);
+    --bar-bg: rgba(232, 120, 154, .14); --btn2-border: rgba(149, 91, 107, .60);
+    --placeholder: rgba(232, 120, 154, .08); --footer-bg: rgba(232, 120, 154, .06);
+    --grid-line: rgba(71, 50, 56, .07);
+    --flare-1-o: .42; --flare-2-o: .30; --flare-3: #E8789A; --flare-3-o: .20; --flare-4-o: .32;
+    --streak: #F4A6BD; --streak-o: .45;
+    --icon-outline: #473238; --icon-highlight: #FFFFFF;
+    --logo-glow: drop-shadow(0 2px 6px rgba(71, 50, 56, .28)) drop-shadow(0 0 10px rgba(232, 120, 154, .35));
+    --glass-border-hover: rgba(184, 49, 95, .45);
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #FAF4F6; --text: #241B1E; --text-2: #473238; --text-3: #955B6B; --accent-text: #B8315F;
+  --nav-bg: rgba(255, 255, 255, .62); --nav-border: rgba(71, 50, 56, .12);
+  --menu-bg: rgba(250, 244, 246, .9); --divider: rgba(71, 50, 56, .14);
+  --pill-bg: rgba(255, 255, 255, .60); --pill-border: rgba(149, 91, 107, .40); --pill-shadow: 0 4px 16px rgba(71, 50, 56, .12);
+  --glass-top: rgba(255, 255, 255, .78); --glass-bottom: rgba(255, 255, 255, .50);
+  --glass-border: rgba(149, 91, 107, .32); --glass-shadow: 0 18px 40px rgba(71, 50, 56, .14); --glass-highlight: rgba(255, 255, 255, .80);
+  --bar-bg: rgba(232, 120, 154, .14); --btn2-border: rgba(149, 91, 107, .60);
+  --placeholder: rgba(232, 120, 154, .08); --footer-bg: rgba(232, 120, 154, .06);
+  --grid-line: rgba(71, 50, 56, .07);
+  --flare-1-o: .42; --flare-2-o: .30; --flare-3: #E8789A; --flare-3-o: .20; --flare-4-o: .32;
+  --streak: #F4A6BD; --streak-o: .45;
+  --icon-outline: #473238; --icon-highlight: #FFFFFF;
+  --logo-glow: drop-shadow(0 2px 6px rgba(71, 50, 56, .28)) drop-shadow(0 0 10px rgba(232, 120, 154, .35));
+  --glass-border-hover: rgba(184, 49, 95, .45);
+  color-scheme: light;
+}
+
+body { background: var(--bg); color: var(--text); }
+
+/* Pixel icons (inline SVG): the outline and highlight layers swap with the mode, the pink parts stay */
+.px-outline   { fill: var(--icon-outline); }
+.px-highlight { fill: var(--icon-highlight); }
+
+
+/* =====================================================================
+   NAV: ONE glass bar, centered; logo first, then the links.
+   ===================================================================== */
+
+/* position: sticky keeps the nav in the normal page flow, but once you scroll
+   it "sticks" 10px from the top of the window instead of scrolling away. */
+.nav { position: sticky; top: 10px; z-index: 20; margin-top: 10px; padding: 0 12px; }
+
+.nav__bar {
+  position: relative; z-index: 2;            /* stays above the open mobile menu panel */
+  display: flex; align-items: center; gap: 48px;
+  /* width: fit-content + margin-inline: auto = as wide as its contents, centered */
+  width: fit-content; margin-inline: auto;
+  min-height: 64px; padding: 8px 14px; border-radius: 18px;
+}
+/* The glass itself is drawn by a ::before layer behind the bar's contents.
+   Why not on .nav__bar? An element with backdrop-filter traps "position: fixed" children inside it,
+   and the mobile menu panel (a child) needs to cover the whole screen. */
+.nav__bar::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  border-radius: inherit;
+  background: var(--pill-bg); border: 1px solid var(--pill-border); box-shadow: var(--pill-shadow);
+  /* backdrop-filter blurs whatever is BEHIND the element: the frosted-glass look */
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+}
+
+/* everything in the nav is ALL CAPS (the pink CONTACT ME button too).
+   text-transform changes how text looks, not the text itself, so screen readers still read normal words. */
+.nav, .nav * { text-transform: uppercase; letter-spacing: .04em; }
+
+.nav__logo { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; border-radius: 10px; }
+
+/* The avatar: two stacked images (eyes open + eyes closed). The blink one sits on top, invisible,
+   and an animation shows it for 0.14 s every 2.8 s. */
+.avatar { position: relative; display: block; width: 40px; height: 40px; flex: none; }
+/* The nav logo: just the pixel head (the file is cropped tighter than the full avatar), bigger,
+   with a glow so it stands out. filter: drop-shadow follows the shape of the pixels, not a box. */
+.avatar--logo { width: 48px; height: 48px; filter: var(--logo-glow); transition: transform .25s cubic-bezier(.34, 1.56, .64, 1); }
+/* A little hop when you point at the logo */
+.nav__logo:hover .avatar--logo { transform: translateY(-3px) rotate(-6deg) scale(1.06); }
+.avatar img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  /* image-rendering: pixelated keeps pixel art sharp instead of blurry when scaled */
+  image-rendering: pixelated;
+}
+.avatar__blink { opacity: 0; animation: blink 2.94s linear infinite; }
+/* @keyframes describes an animation step by step, in percent of one loop.
+   2.8 s open + 0.14 s closed = 2.94 s; 0.14 / 2.94 is about 4.8% of the loop. */
+@keyframes blink {
+  0%, 95.1%   { opacity: 0; }
+  95.2%, 100% { opacity: 1; }
+}
+
+.nav__links { display: flex; align-items: center; gap: 32px; margin: 0; padding: 0; list-style: none; }
+.nav__links a { color: var(--text-2); text-decoration: none; font-family: var(--font-body); font-weight: 500; font-size: 16px; }
+.nav__links a:hover { color: var(--text); }
+/* [aria-current="page"] is an attribute selector: it matches only the link for the page you are on */
+.nav__links a[aria-current="page"] { color: var(--accent-text); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+/* the nav link rule above is more specific than .btn, so give the button its pixel font back */
+.nav__links .btn { padding: 12px 22px; font-family: var(--font-pixel); font-weight: 600; font-size: 16px; color: var(--ink); }
+.nav__links .btn[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Scrolling down fades the bar ("less visible"); scrolling up, pointing at it or tabbing into it brings it back.
+   site.js adds .nav--dim. transition makes the change smooth instead of instant.
+   Only the CONTENTS fade: the frosted glass stays, so the page underneath stays blurred and never shows through the links. */
+.nav__bar { transition: translate .35s ease, scale .35s ease; }
+.nav__bar > * { transition: opacity .35s ease; }
+.nav--dim .nav__bar { translate: 0 -4px; scale: .94; }
+.nav--dim .nav__bar > * { opacity: .4; }
+.nav--dim .nav__bar:hover, .nav--dim .nav__bar:focus-within { translate: 0 0; scale: 1; }
+.nav--dim .nav__bar:hover > *, .nav--dim .nav__bar:focus-within > * { opacity: 1; }
+
+/* Light/dark toggle: the last item in the bar. 24px from CONTACT ME instead of the bar's 48px gap. */
+.nav__theme {
+  display: grid; place-items: center; width: 44px; height: 44px; flex: none; padding: 0; margin-left: -24px;
+  cursor: pointer; border-radius: 10px; background: var(--pill-bg); border: 1px solid var(--pill-border);
+}
+/* [hidden] stays hidden: the button only appears once site.js has loaded and can make it work */
+.nav__theme[hidden] { display: none; }
+.nav__theme svg { width: 22px; height: 22px; }
+/* Show the sun in dark mode (click it to go light) and the moon in light mode (click to go dark).
+   site.js keeps data-current on the button up to date. */
+.nav__theme[data-current="dark"] .nav__theme-moon,
+.nav__theme[data-current="light"] .nav__theme-sun { display: none; }
+
+/* The menu button only shows on small screens */
+.nav__menu-btn {
+  display: none; width: 44px; height: 44px; flex: none; padding: 0;
+  place-items: center; cursor: pointer;
+  border-radius: 10px; background: var(--pill-bg); border: 1px solid var(--pill-border);
+}
+.nav__menu-btn svg { width: 22px; height: 18px; fill: var(--pink); }
+
+/* Small screens: the bar spans the width and the links become a drop-down list.
+   1100px is where the full desktop bar (about 1050px with the mode toggle) stops fitting. */
+@media (max-width: 1100px) {
+  .nav { margin-top: 12px; top: 12px; }
+  .nav__bar { width: 100%; gap: 8px; min-height: 0; padding: 7px 8px 7px 12px; border-radius: 16px; }
+  /* margin-left: auto pushes the menu button (and the toggle after it) to the right edge */
+  .nav__menu-btn { margin-left: auto; }
+  .nav__theme { margin-left: 0; }
+  .nav .avatar--logo { width: 44px; height: 44px; }
+  .nav__menu-btn { display: grid; }
+
+  /* The list is hidden until the menu button adds .is-open to the nav.
+     position: fixed + inset: 0 makes the panel cover the whole window. */
+  .nav__links {
+    display: none; position: fixed; inset: 0; z-index: -2;   /* -2 = under the bar's glass (-1) */
+    flex-direction: column; align-items: stretch; gap: 0;
+    padding: 96px 24px 32px; overflow-y: auto;
+    background: var(--menu-bg);
+    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  }
+  .nav.is-open .nav__links { display: flex; }
+  .nav__links li { border-bottom: 1px solid var(--divider); }
+  .nav__links li:last-child { border-bottom: 0; padding-top: 20px; }
+  .nav__links a { display: block; padding: 14px 0; font-size: 22px; color: var(--text-2); }
+  .nav__links .btn { display: flex; justify-content: flex-start; padding: 14px 22px; font-size: 18px; }
+}
+
+/* People who ask for less motion get an avatar that does not blink */
+@media (prefers-reduced-motion: reduce) {
+  .avatar__blink { animation: none; }
+  .avatar--logo, .nav__bar, .nav__bar > * { transition: none; }
+  .nav__logo:hover .avatar--logo { transform: none; }
+  .nav--dim .nav__bar { translate: none; scale: none; }   /* still fades, but does not move */
+}
