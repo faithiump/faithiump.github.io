@@ -25,7 +25,7 @@ css/site.css        Page layouts, footer, responsive rules
 js/site.js          Mobile menu, light/dark toggle, nav fade on scroll, pop-up-on-scroll animations
 assets/covers/web/  Compressed WebP book covers (480x750) used on the site
 assets/img/         Avatar SVGs (logo-*.svg = cropped nav logo), favicon, hero photo, About portrait
-assets/README-cv.txt  How to add the web copy of the CV (assets/cv-web.pdf)
+assets/README-cv.txt  Which CV file the "Download my CV" button serves, and how to replace it
 ```
 
 The nav, background and footer are repeated in every page. If you change one, change it in all of them (use VS Code's search and replace across files).
@@ -58,7 +58,7 @@ In VS Code you can also use the **Live Server** extension: right-click `index.ht
 
 ## Still to do
 
-- [ ] Add `assets/cv-web.pdf`, a **web copy** with no home address or phone number (see `assets/README-cv.txt`). Until then the "Download my CV" button leads to a 404.
+- [x] Add the CV download: `assets/DeanneFaithPandes_CurriculumVitae.pdf` (see `assets/README-cv.txt`).
 - [ ] Replace the drafted leadership one-liners with your own.
 - [ ] Add GiYA concept screens, a pitching photo and a portfolio screenshot in place of the placeholder boxes.
 
