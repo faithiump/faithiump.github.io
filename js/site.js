@@ -232,3 +232,33 @@
 
   setActive("posts");   // like a social profile: Posts is the first tab you see
 })();
+
+
+// Back-to-top button: a pixel arrow that shows up after you scroll down and takes you back up.
+// Made here (not in each HTML file) so every page gets the same button.
+(function () {
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "to-top";
+  btn.setAttribute("aria-label", "Back to top");
+  btn.innerHTML = '<svg viewBox="0 0 9 10" aria-hidden="true" focusable="false"><path d="M4 0h1v1H4zM3 1h3v1H3zM2 2h5v1H2zM1 3h7v1H1zM0 4h9v1H0zM3 5h3v5H3z"/></svg>';
+  document.body.appendChild(btn);
+
+  var lessMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var ticking = false;
+  function update() {
+    btn.classList.toggle("is-shown", window.scrollY > 600);
+    ticking = false;
+  }
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
+
+  btn.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: lessMotion.matches ? "auto" : "smooth" });
+    // Send keyboard focus back to the top too (the skip link is the first thing on the page)
+    var skip = document.querySelector(".skip-link");
+    if (skip) skip.focus({ preventScroll: true });
+  });
+})();

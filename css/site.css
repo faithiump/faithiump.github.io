@@ -177,7 +177,7 @@ a { color: var(--accent-text); }
 .eyebrow .px-icon { height: 26px; width: auto; }
 .hero h1 { margin-top: 18px; font-size: 72px; max-width: 640px; }
 /* The name, DeanneFaith as one word: pixel font, deep pink, hard pixel shadow */
-:root { --faith: #F2508B; --faith-shadow: #6E2443; }
+:root { --faith: #FF9CC0; --faith-shadow: #7A2C4C; }   /* dark mode: a lighter pink */
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --faith: #C21E5C; --faith-shadow: #F6C3D4; } }
 :root[data-theme="light"] { --faith: #C21E5C; --faith-shadow: #F6C3D4; }
 .hero h1.hero__name {
@@ -187,9 +187,11 @@ a { color: var(--accent-text); }
   color: var(--faith); text-shadow: .04em .04em 0 var(--faith-shadow);
 }
 /* The two hero buttons are the same size: a grid with equal columns (1fr each), as wide as the bigger button needs. */
+/* No pink glow under See my work */
+.hero .btn--primary, .hero .btn--primary:hover { box-shadow: none; }
 .hero .btn-row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: fit-content; align-items: stretch; }
 .hero__cv { position: relative; display: flex; }
-.hero__cv .btn { flex: 1; padding-right: 44px; }   /* extra room on the right so the cat never covers the words */
+.hero__cv .btn { flex: 1; padding-right: 30px; }   /* extra room on the right so the cat never covers the words */
 /* The black cat stands at the CV button's bottom-right, feet level with the button's bottom,
    part of its body in front of the button, tail wagging */
 .hero-cat {
@@ -556,6 +558,68 @@ a { color: var(--accent-text); }
   background: url(../assets/img/whimsy/cat-wag-sprite.svg) 0 0 / 600% 100% no-repeat;
   animation: cat-wag 1.2s steps(6) infinite;
 }
+
+
+/* ---------- Landing page cards: a little more finish, nothing loud ---------- */
+
+/* A small pink pixel square before every card's file name */
+.home-section .window__bar > span:first-child::before {
+  content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 10px;
+  background: var(--pink); vertical-align: 1px;
+}
+/* Pointing at a card adds a soft pink ring on top of the pink border */
+.home-section .window:hover { box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight), 0 0 0 3px rgba(232, 120, 154, .14); }
+.home-section .shot img { border-radius: 10px; }
+
+/* The right column grows to the GiYA card's height, so both columns end on the same line */
+.grid--work { align-items: stretch; }
+.grid--work .stack > .window { flex: 1; }
+
+/* GiYA in numbers: each number in its own soft tile with a pink bar on the left */
+.home-section .stats { gap: 12px; }
+.home-section .stat {
+  padding: 12px 16px; border-radius: 10px;
+  background: var(--placeholder); box-shadow: inset 3px 0 0 var(--pink);
+}
+.home-section .stat__num { font-size: 26px; }
+
+/* Credentials cards: the small grey line becomes a pink status pill */
+.home-section .card-meta {
+  display: inline-block; margin-top: 10px; padding: 2px 10px; border-radius: 999px;
+  background: var(--bar-bg); color: var(--accent-text); font-size: 12px; font-weight: 600;
+}
+
+/* Wins log: thin dashed lines between the entries, softer trophy boxes */
+.home-section .log { gap: 0; }
+.home-section .log li { padding: 18px 0; }
+.home-section .log li:first-child { padding-top: 0; }
+.home-section .log li:last-child { padding-bottom: 0; }
+.home-section .log li + li { border-top: 1px dashed var(--divider); }
+.home-section .log__icon { border-radius: 10px; background: var(--bar-bg); }
+
+
+/* ---------- Back-to-top button (every page, added by js/site.js) ---------- */
+
+/* A pink pixel square with a hard ink shadow. Hidden at the top of the page, shown after scrolling down.
+   visibility: hidden also takes it out of the Tab order while it is hidden. */
+.to-top {
+  position: fixed; right: 24px; bottom: 24px; z-index: 15;
+  display: grid; place-items: center; width: 48px; height: 48px; padding: 0;
+  background: var(--pink); border: 2px solid var(--ink); border-radius: 4px;
+  box-shadow: 4px 4px 0 var(--ink); cursor: pointer;
+  opacity: 0; visibility: hidden; translate: 0 12px;
+  transition: opacity .25s ease, translate .25s ease, visibility .25s, box-shadow .15s ease;
+}
+.to-top.is-shown { opacity: 1; visibility: visible; translate: 0 0; }
+.to-top svg { width: 20px; height: auto; fill: var(--ink); shape-rendering: crispEdges; }
+/* Pressing it pushes the square into its shadow, like a real button */
+.to-top:hover { translate: 0 -2px; }
+.to-top:active { translate: 3px 3px; box-shadow: 1px 1px 0 var(--ink); }
+@media (max-width: 760px) {
+  .to-top { right: 16px; bottom: 16px; width: 44px; height: 44px; }
+  .footer .container { padding-right: 52px; }   /* the footer text never runs under the button */
+}
+@media (prefers-reduced-motion: reduce) { .to-top { transition: none; translate: none !important; } }
 
 
 /* =====================================================================
