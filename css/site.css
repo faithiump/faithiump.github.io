@@ -113,6 +113,12 @@ a { color: var(--accent-text); }
 .placeholder--small { aspect-ratio: 322 / 150; margin-bottom: 28px; }
 .placeholder--photo { aspect-ratio: 4 / 3; }
 
+/* Real images inside the window cards, in the same spots the placeholders used.
+   They keep their own shape (height: auto), so nobody in the photo gets cropped. */
+.shot img { width: 100%; height: auto; border: 1px solid var(--glass-border); }
+.shot--wide { margin-bottom: 36px; }
+.shot--small { margin-bottom: 28px; }
+
 /* Toolkit list on the Credentials page */
 .toolkit { margin-top: 16px; display: grid; gap: 12px; padding: 0; list-style: none; }
 .toolkit b { display: block; font-size: 14px; color: var(--text-3); font-weight: 500; }
@@ -365,7 +371,7 @@ a { color: var(--accent-text); }
   .home-section { margin-top: 100px; }
   .window__body, .window__body--roomy { padding: 22px 20px 26px; }
   .card-title--big { font-size: 26px; }
-  .placeholder--wide { margin-bottom: 26px; }
+  .placeholder--wide, .shot--wide { margin-bottom: 26px; }
 
   .log li { grid-template-columns: 56px minmax(0, 1fr); gap: 14px; }
   .log__icon { width: 56px; height: 56px; }

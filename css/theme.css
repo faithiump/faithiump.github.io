@@ -149,7 +149,7 @@ body { background: var(--bg); color: var(--text); }
    with a glow so it stands out. filter: drop-shadow follows the shape of the pixels, not a box. */
 .avatar--logo { width: 48px; height: 48px; filter: var(--logo-glow); transition: transform .25s cubic-bezier(.34, 1.56, .64, 1); }
 /* A little hop when you point at the logo */
-.nav__logo:hover .avatar--logo { transform: translateY(-3px) rotate(-6deg) scale(1.06); }
+.nav__logo:hover .avatar--logo { transform: translateY(-3px) rotate(-6deg) scale(1.06); filter: none; }  /* no glow while hovered */
 .avatar img {
   position: absolute; inset: 0; width: 100%; height: 100%;
   /* image-rendering: pixelated keeps pixel art sharp instead of blurry when scaled */
@@ -203,6 +203,8 @@ body { background: var(--bg); color: var(--text); }
 /* the nav link rule above is more specific than .btn, so give the button its pixel font back */
 .nav__links .btn { padding: 12px 22px; font-family: var(--font-pixel); font-weight: 600; font-size: 16px; color: var(--ink); }
 .nav__links .btn[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+/* CONTACT ME drops its pink shadow when you point at it */
+.nav__links .btn--primary:hover { box-shadow: none; }
 
 /* Scrolling down fades the bar ("less visible"); scrolling up, pointing at it or tabbing into it brings it back.
    site.js adds .nav--dim. transition makes the change smooth instead of instant.
