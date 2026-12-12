@@ -176,20 +176,22 @@ a { color: var(--accent-text); }
 .eyebrow { display: flex; align-items: center; gap: 10px; font-size: 18px; color: var(--accent-text); }
 .eyebrow .px-icon { height: 26px; width: auto; }
 .hero h1 { margin-top: 18px; font-size: 72px; max-width: 640px; }
-/* The name on one row: "Deanne" in the serif, "Faith" in the pixel font, a deeper pink with a hard pixel shadow */
+/* The name, like a logo lockup: a big "Faith" in the pixel font, deep pink with a hard pixel shadow,
+   and a smaller serif "Deanne" raised beside it like a superscript. Font sizes are in em of the h1. */
 :root { --faith: #F2508B; --faith-shadow: #6E2443; }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --faith: #C21E5C; --faith-shadow: #F6C3D4; } }
 :root[data-theme="light"] { --faith: #C21E5C; --faith-shadow: #F6C3D4; }
-.hero h1.hero__name { font-size: 104px; line-height: 1.05; max-width: none; white-space: nowrap; }
+.hero h1.hero__name { font-size: 136px; line-height: 1; max-width: none; white-space: nowrap; margin-top: 64px; }
+.hero__deanne { font-size: .5em; vertical-align: .62em; margin-right: -.12em; }
 .hero__faith {
-  position: relative; display: inline-block;
   font-family: var(--font-pixel); font-variant-ligatures: none; font-weight: 700;
-  color: var(--faith); text-shadow: 5px 5px 0 var(--faith-shadow);
+  color: var(--faith); text-shadow: .04em .04em 0 var(--faith-shadow);
 }
-/* The black cat sits at the bottom-right of "Faith", tail wagging (6 frames, see .fb-cat) */
+/* The black cat rests on top of the "h" of Faith, tail wagging (6 frames, see .fb-cat) */
+.hero__h { position: relative; }
 .hero-cat {
-  position: absolute; right: -84px; bottom: -14px; z-index: 1;
-  width: 96px; aspect-ratio: 5 / 4; pointer-events: none;
+  position: absolute; left: 0; bottom: 74%; z-index: 1; translate: -12% 0;
+  width: 92px; aspect-ratio: 5 / 4; pointer-events: none; text-shadow: none;
   background: url(../assets/img/whimsy/cat-wag-sprite.svg) 0 0 / 600% 100% no-repeat;
   animation: cat-wag 1.2s steps(6) infinite;
 }
@@ -636,7 +638,7 @@ a { color: var(--accent-text); }
   .hero { grid-template-columns: minmax(0, 1fr) clamp(320px, 38vw, 400px); gap: 40px; padding-top: 72px; }
   .hero__photo { width: 100%; margin-bottom: 0; }
   .hero h1 { font-size: 60px; }
-  .hero h1.hero__name { font-size: 88px; }
+  .hero h1.hero__name { font-size: 112px; }
   .grid--work { grid-template-columns: minmax(0, 1fr); }
   .grid--work .stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
   .wins { grid-template-columns: minmax(0, 1fr); }
@@ -667,9 +669,8 @@ a { color: var(--accent-text); }
 
   .hero { grid-template-columns: minmax(0, 1fr); gap: 48px; padding-top: 72px; }
   .hero h1 { font-size: 44px; }
-  .hero h1.hero__name { font-size: clamp(40px, 12.5vw, 68px); }
-  .hero__faith { text-shadow: 3px 3px 0 var(--faith-shadow); }
-  .hero-cat { width: 52px; right: -48px; bottom: -8px; }
+  .hero h1.hero__name { font-size: clamp(44px, 18vw, 96px); margin-top: 44px; }
+  .hero-cat { width: 56px; }
   .hero .lead { font-size: 16px; }
   .btn-row { flex-direction: column; align-items: flex-start; gap: 16px; }
   /* Nearly full width on phones: 92vw is a bit wider than the 48px-padded container, so it centers past both edges */
