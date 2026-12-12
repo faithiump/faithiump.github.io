@@ -191,9 +191,9 @@ a { color: var(--accent-text); }
 .hero .btn-row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: fit-content; align-items: stretch; margin-top: 80px; }
 .hero__cv { position: relative; display: flex; }
 .hero__cv .btn { flex: 1; }
-/* The black cat sits on top of the CV button, on its far left, tail wagging */
+/* The black cat sits on top of the CV button, on its right corner, tail wagging */
 .hero-cat {
-  position: absolute; left: 6px; bottom: calc(100% - 5px); z-index: 1;
+  position: absolute; right: -16px; bottom: calc(100% - 5px); z-index: 1;
   width: 96px; aspect-ratio: 5 / 4; pointer-events: none;
   background: url(../assets/img/whimsy/cat-wag-sprite.svg) 0 0 / 600% 100% no-repeat;
   animation: cat-wag 1.2s steps(6) infinite;
@@ -675,7 +675,7 @@ a { color: var(--accent-text); }
   /* Phones: the two buttons stay side by side (smaller), so the cat never sits on top of See my work */
   .hero .btn-row { gap: 12px; margin-top: 68px; }
   .hero .btn-row .btn { padding: 12px 14px; font-size: 15px; }
-  .hero-cat { width: 76px; left: 4px; }
+  .hero-cat { width: 76px; right: -12px; }
   .hero .lead { font-size: 16px; }
   .btn-row { flex-direction: column; align-items: flex-start; gap: 16px; }
   /* Nearly full width on phones: 92vw is a bit wider than the 48px-padded container, so it centers past both edges */
