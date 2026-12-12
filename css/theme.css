@@ -160,6 +160,37 @@ body { background: var(--bg); color: var(--text); }
   95.2%, 100% { opacity: 1; }
 }
 
+/* Logo panic: pointing at the logo (or reaching it with Tab) swaps the calm face for a panicking one.
+   assets/img/logo-panic-sprite.svg is a sprite sheet: 6 square frames side by side.
+   The ::after layer is always there but invisible (opacity 0), so the browser already has the sprite
+   when you first hover. It sits inside the avatar box, so the nav and text never move.
+   The sprite frames leave room for sweat drops, so the face in them is drawn about 10% smaller than in
+   the normal logo: scale(1.1) plus a ~1.7px nudge lines the glasses up with the calm face.
+   transform only changes how it is drawn, not the layout. No image-rendering: pixelated here, the SVG is a vector. */
+.nav__avatar::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: url(../assets/img/logo-panic-sprite.svg) 0 0 / 600% 100% no-repeat;
+  transform: translate(3.5%, 3.4%) scale(1.1);
+}
+/* (hover: hover) means a mouse or trackpad. Phones get the panic from JS on tap instead (js/site.js),
+   because a tap leaves :hover stuck on until you touch something else. */
+@media (hover: hover) {
+  .nav__logo:hover .nav__avatar::after { opacity: 1; animation: avatar-panic .66s steps(6) infinite; }
+  .nav__logo:hover .nav__avatar img { visibility: hidden; }
+}
+.nav__logo:focus-visible .nav__avatar::after,
+.nav__avatar.is-panicking::after { opacity: 1; animation: avatar-panic .66s steps(6) infinite; }
+.nav__logo:focus-visible .nav__avatar img,
+.nav__avatar.is-panicking img { visibility: hidden; }
+/* Why 120% and not 100%? The sheet is 6 frames wide, so a background-position of x% moves it by
+   x% of 5 frame widths (the sheet's width minus the box's). steps(6) stops at 0, 1/6, 2/6 ... 5/6 of the
+   way to the end value. With 120% each stop is 0%, 20%, 40%, 60%, 80%, 100%: exactly frames 1 to 6,
+   each shown for 0.11 s. (100% would stop between frames and never show frame 6.) */
+@keyframes avatar-panic {
+  from { background-position: 0 0; }
+  to   { background-position: 120% 0; }
+}
+
 .nav__links { display: flex; align-items: center; gap: 32px; margin: 0; padding: 0; list-style: none; }
 .nav__links a { color: var(--text-2); text-decoration: none; font-family: var(--font-body); font-weight: 500; font-size: 16px; }
 .nav__links a:hover { color: var(--text); }
@@ -230,6 +261,8 @@ body { background: var(--bg); color: var(--text); }
 /* People who ask for less motion get an avatar that does not blink */
 @media (prefers-reduced-motion: reduce) {
   .avatar__blink { animation: none; }
+  /* No panic animation: hover and focus just show the first panic frame */
+  .nav__avatar::after { animation: none !important; }
   .avatar--logo, .nav__bar, .nav__bar > * { transition: none; }
   .nav__logo:hover .avatar--logo { transform: none; }
   .nav--dim .nav__bar { translate: none; scale: none; }   /* still fades, but does not move */

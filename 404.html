@@ -28,6 +28,8 @@
       window.addEventListener("load", function () { if (!window.revealReady) document.documentElement.classList.remove("js-reveal"); });
     }
   </script>
+  <!-- Preload the logo's panic sprite so the first hover shows it straight away, with no blank flash -->
+  <link rel="preload" href="/assets/img/logo-panic-sprite.svg" as="image" type="image/svg+xml">
   <link rel="stylesheet" href="/css/theme.css">
   <link rel="stylesheet" href="/css/bg-grid-flares.css">
   <link rel="stylesheet" href="/css/site.css">
@@ -51,7 +53,7 @@
   <header class="nav" data-nav>
     <nav class="nav__bar" aria-label="Main">
       <a class="nav__logo" href="/index.html" aria-label="unfated.exe, home">
-        <span class="avatar avatar--logo" aria-hidden="true">
+        <span class="avatar avatar--logo nav__avatar" aria-hidden="true">
           <img src="/assets/img/logo-open.svg" alt="" width="48" height="48">
           <img class="avatar__blink" src="/assets/img/logo-blink.svg" alt="" width="48" height="48">
         </span>

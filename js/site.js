@@ -1,4 +1,4 @@
-// site.js: the mobile menu, the light/dark toggle, the nav fade and the scroll pop-ups. (The avatar blink is pure CSS, see css/theme.css.)
+// site.js: the mobile menu, the light/dark toggle, the nav fade, the scroll pop-ups and the logo panic on tap. (The avatar blink is pure CSS, see css/theme.css.)
 
 // An "IIFE" (a function that runs itself right away) keeps these variables private,
 // so they cannot clash with any other script on the page.
@@ -138,4 +138,34 @@
   }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
 
   items.forEach(function (el) { observer.observe(el); });
+})();
+
+
+// Logo panic on touch screens.
+// A mouse gets the panic from CSS (:hover). A finger has no hover, so on a tap we play the panic
+// once (6 frames, 0.66 s), then go to the link as usual. People who ask for less motion,
+// and taps with a mouse or keyboard, just follow the link straight away.
+(function () {
+  var link = document.querySelector(".nav__logo");
+  var avatar = link && link.querySelector(".nav__avatar");
+  if (!avatar) return;
+
+  var lessMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var lastPointer = "";
+
+  // pointerdown fires before click and tells us whether it was a finger, a pen or a mouse
+  link.addEventListener("pointerdown", function (event) { lastPointer = event.pointerType; });
+
+  link.addEventListener("click", function (event) {
+    if (lastPointer !== "touch" || lessMotion.matches) return;  // normal click: nothing special
+    lastPointer = "";
+    event.preventDefault();                                      // hold the link for one panic loop
+    if (avatar.classList.contains("is-panicking")) return;       // a second tap does not restart it
+    avatar.classList.add("is-panicking");
+    setTimeout(function () { window.location.href = link.href; }, 660);
+  });
+
+  // Coming back with the Back button can restore the page exactly as it was left, mid-panic.
+  // pageshow fires then too, so the face is calm again.
+  window.addEventListener("pageshow", function () { avatar.classList.remove("is-panicking"); });
 })();
