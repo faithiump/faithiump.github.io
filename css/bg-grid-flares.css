@@ -42,7 +42,7 @@
 .bg__streak--2 { top: 66%; animation-delay: -11s; }
 
 /* The grid: two sets of 1px lines, fading out toward the edges.
-   linear-gradient(color 1px, transparent 1px) paints a 1px line then nothing; background-size repeats it every 80px.
+   linear-gradient(color 1px, transparent 1px) paints a 1px line then nothing; background-size repeats it every 48px (32px on phones).
    The second gradient is turned 90deg to make the vertical lines.
    mask-image hides parts of an element: where the mask is black the grid shows, where it is transparent it fades out. */
 .bg__grid {
@@ -50,20 +50,20 @@
   background-image:
     linear-gradient(var(--grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 80px 80px;
+  background-size: 48px 48px;
   -webkit-mask-image: radial-gradient(ellipse at 50% 35%, #000 35%, transparent 85%);
           mask-image: radial-gradient(ellipse at 50% 35%, #000 35%, transparent 85%);
 }
 
-/* Thick pixel crosses on every grid crossing. A mask is a stencil: the pink background only shows where the
-   SVG draws. The SVG tile is one 80px cell with a cross (17px long, 3px thick) whose centre is at 8.5px;
-   shifting the tile by -8px puts that centre on the 1px line crossing (at 0.5px), in every cell.
+/* Small thin crosses on every grid crossing. A mask is a stencil: the pink background only shows where the
+   SVG draws. The SVG tile is one 48px cell with a plus (9px long, 1px thin) whose centre pixel is at 4px;
+   shifting the tile by -4px puts that pixel exactly on the 1px line crossing, in every cell.
    Being a child of .bg__grid, it also fades out toward the edges with the grid's own mask. */
 .bg__grid::after {
   content: ""; position: absolute; inset: 0;
   background: var(--grid-cross);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80' shape-rendering='crispEdges'%3E%3Crect x='0' y='7' width='17' height='3'/%3E%3Crect x='7' y='0' width='3' height='17'/%3E%3C/svg%3E") -8px -8px / 80px 80px repeat;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80' shape-rendering='crispEdges'%3E%3Crect x='0' y='7' width='17' height='3'/%3E%3Crect x='7' y='0' width='3' height='17'/%3E%3C/svg%3E") -8px -8px / 80px 80px repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48' shape-rendering='crispEdges'%3E%3Crect x='0' y='4' width='9' height='1'/%3E%3Crect x='4' y='0' width='1' height='9'/%3E%3C/svg%3E") -4px -4px / 48px 48px repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48' shape-rendering='crispEdges'%3E%3Crect x='0' y='4' width='9' height='1'/%3E%3Crect x='4' y='0' width='1' height='9'/%3E%3C/svg%3E") -4px -4px / 48px 48px repeat;
 }
 
 /* @keyframes names an animation; "to" is where it ends. "alternate" (above) plays it forward then backward. */
@@ -84,11 +84,11 @@
   .bg__flare--2 { width: 380px; height: 380px; }
   .bg__flare--3 { width: 380px; height: 380px; }
   .bg__flare--4 { width: 380px; height: 380px; }
-  .bg__grid { background-size: 48px 48px; }
-  /* the crosses follow the smaller 48px cells */
+  .bg__grid { background-size: 32px 32px; }
+  /* the crosses follow the smaller 32px cells */
   .bg__grid::after {
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48' shape-rendering='crispEdges'%3E%3Crect x='0' y='7' width='17' height='3'/%3E%3Crect x='7' y='0' width='3' height='17'/%3E%3C/svg%3E") -8px -8px / 48px 48px repeat;
-            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48' shape-rendering='crispEdges'%3E%3Crect x='0' y='7' width='17' height='3'/%3E%3Crect x='7' y='0' width='3' height='17'/%3E%3C/svg%3E") -8px -8px / 48px 48px repeat;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' shape-rendering='crispEdges'%3E%3Crect x='0' y='4' width='9' height='1'/%3E%3Crect x='4' y='0' width='1' height='9'/%3E%3C/svg%3E") -4px -4px / 32px 32px repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' shape-rendering='crispEdges'%3E%3Crect x='0' y='4' width='9' height='1'/%3E%3Crect x='4' y='0' width='1' height='9'/%3E%3C/svg%3E") -4px -4px / 32px 32px repeat;
   }
   .bg__streak { width: 420px; height: 16px; filter: blur(24px); }
 }
