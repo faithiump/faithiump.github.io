@@ -220,12 +220,60 @@ a { color: var(--accent-text); }
 
 /* ---------- Credentials: About me ---------- */
 
-.about { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 72px; align-items: center; margin-top: 220px; }
-.about__photo { background: var(--paper); }
-.about__photo img { width: 100%; height: auto; aspect-ratio: 1; }
-.about .section-title-row { margin-bottom: 20px; }
-.about p { font-size: 20px; color: var(--text); }
-.about p + p { margin-top: 24px; }
+/* ---------- Credentials: a profile column and a feed of milestone posts ---------- */
+
+.profile { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 40px; align-items: start; }
+.profile__side { display: grid; gap: 28px; }
+
+/* The profile card: round photo, name, handle, a row of counts, the bio and skill chips */
+.profile-card__photo {
+  width: 152px; aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+  background: var(--paper); border: 3px solid var(--pink);
+}
+.profile-card__photo img { width: 100%; height: 100%; object-fit: cover; }
+.profile-card__name { margin-top: 18px; font-family: "DM Serif Display", serif; font-weight: 400; font-size: 30px; line-height: 1.1; color: var(--text); }
+.profile-card__handle { margin-top: 6px; font-size: 14px; color: var(--text-3); }
+.profile-card__stats {
+  display: flex; gap: 22px; margin: 18px 0 0; padding: 14px 0; list-style: none;
+  border-top: 1px solid var(--divider); border-bottom: 1px solid var(--divider);
+  font-size: 14px; color: var(--text-2);
+}
+.profile-card__stats b { display: block; font-family: var(--font-pixel); font-size: 22px; line-height: 1.2; color: var(--accent-text); }
+.profile-card p { margin-top: 16px; color: var(--text); }
+.profile-card .chips { margin-top: 20px; }
+.profile-card .chip { font-size: 13px; }
+
+/* The feed: one window per milestone, newest first */
+.feed { display: grid; gap: 40px; }
+.post:hover { transform: none; }   /* big posts do not hop on hover like the small cards do */
+.post__head { display: flex; align-items: center; gap: 12px; padding: 20px 24px 0; }
+.post__avatar { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; background: var(--placeholder); border: 1px solid var(--glass-border); }
+.post__who { display: flex; flex-direction: column; line-height: 1.35; }
+.post__who b { font-size: 15px; color: var(--text); }
+.post__who span { font-size: 13px; color: var(--text-3); }
+.post__body { padding: 16px 24px 0; }
+.post__title { font-family: var(--font-pixel); font-variant-ligatures: none; font-size: 24px; font-weight: 600; line-height: 1.3; color: var(--text); }
+.post__text { margin-top: 10px; color: var(--text); }
+.post__tags { margin: 16px 0 0; }
+
+/* The photo strip: photos sit side by side at the same height and keep their own shape (nothing is cropped).
+   overflow-x: auto lets it scroll sideways; scroll-snap stops each swipe at the start of a photo. */
+.post__photos {
+  display: flex; gap: 10px; margin: 20px 0 0; padding: 0 24px 8px; list-style: none;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; overscroll-behavior-x: contain;
+  scrollbar-width: thin; scrollbar-color: var(--pink) transparent;
+}
+.post__photo { flex: none; scroll-snap-align: start; }
+.post__photo img { height: 360px; width: auto; max-width: none; border-radius: 8px; border: 1px solid var(--glass-border); background: var(--placeholder); }
+/* A post with one photo shows it whole, as wide as the post allows */
+.post__photos--single .post__photo { flex: 0 1 auto; }
+.post__photos--single .post__photo img { width: auto; height: auto; max-width: 100%; max-height: 440px; }
+.post__foot {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px;
+  padding: 14px 24px 22px; font-size: 13px; color: var(--text-3);
+}
+.post__foot:empty { display: none; }
+.post__source { font-size: 14px; font-weight: 600; color: var(--accent-text); }
 .chips { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-top: 28px; padding: 0; list-style: none; }
 .chip { font-size: 15px; }
 
@@ -344,7 +392,14 @@ a { color: var(--accent-text); }
   .grid--work .stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
   .wins { grid-template-columns: minmax(0, 1fr); }
   .shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40px; }
-  .about { grid-template-columns: 320px minmax(0, 1fr); gap: 48px; }
+  /* Tablets and phones: one column, in social-app order. The profile card comes first, then the feed,
+     then the education, toolkit and learning cards. display: contents lets the side column's cards
+     join the main column, so "order" can move them below the feed. */
+  .profile { display: flex; flex-direction: column; gap: 32px; }
+  .profile__side { display: contents; }
+  .profile-card { order: 1; }
+  .feed { order: 2; }
+  .side-card { order: 3; }
   .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -379,8 +434,11 @@ a { color: var(--accent-text); }
   .log__title { font-size: 18px; }
 
   .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 16px; }
-  .about { grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 120px; }
-  .about p { font-size: 16px; }
+  .feed { gap: 28px; }
+  .post__head, .post__body, .post__foot { padding-left: 18px; padding-right: 18px; }
+  .post__photos { padding-inline: 18px; scroll-padding-inline: 18px; }
+  .post__photo img { height: 240px; }
+  .post__title { font-size: 20px; }
 
   /* On phones the contact page is left-aligned, like the other pages */
   .contact { align-items: flex-start; text-align: left; padding-top: 80px; padding-bottom: 80px; }
