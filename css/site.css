@@ -189,8 +189,6 @@ a { color: var(--accent-text); }
 .hero__photo { --photo-w: clamp(420px, 37.5vw, 540px); justify-self: center; width: var(--photo-w); margin-bottom: min(0px, 528px - var(--photo-w) * 1560 / 1308); }
 /* height: auto lets the height follow the width, so the photo is never stretched */
 .hero__photo img { width: 100%; height: auto; image-rendering: auto; }
-.hero__photo figcaption { display: flex; align-items: center; gap: 12px; margin: 40px 0 0 0; font-size: 15px; font-weight: 600; color: var(--text); }
-.hero__photo figcaption .px-icon { height: 22px; width: auto; }
 
 .wins { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 728px); justify-content: space-between; gap: 48px; align-items: start; }
 .wins .lead { margin-top: 18px; margin-bottom: 30px; font-size: 18px; color: var(--text); }
@@ -363,7 +361,6 @@ a { color: var(--accent-text); }
   .btn-row { flex-direction: column; align-items: flex-start; gap: 16px; }
   /* Nearly full width on phones: 92vw is a bit wider than the 48px-padded container, so it centers past both edges */
   .hero__photo { width: 92vw; max-width: 560px; justify-self: center; }
-  .hero__photo figcaption { margin-top: 28px; }
 
   .home-section { margin-top: 100px; }
   .window__body, .window__body--roomy { padding: 22px 20px 26px; }

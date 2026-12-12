@@ -45,6 +45,7 @@
   --placeholder: rgba(255, 255, 255, .07);  /* grey placeholder boxes */
   --footer-bg: rgba(0, 0, 0, .28);
   --grid-line: rgba(255, 255, 255, .07);
+  --grid-cross: rgba(232, 120, 154, 0.55);  /* the thick pixel crosses where grid lines meet */
   --flare-1: #E8789A; --flare-1-o: .32;
   --flare-2: #C18396; --flare-2-o: .22;
   --flare-3: #955B6B; --flare-3-o: .36;
@@ -53,8 +54,8 @@
   /* pixel icon colors: icons are inline SVG; their outline layer has class="px-outline" and their highlight layer class="px-highlight" */
   --icon-outline: #E6D2DA;    /* the "blush" layer */
   --icon-highlight: #FAF4F6;  /* the "paper" layer */
-  /* a soft light rim + pink glow so the dark hair of the pixel logo stands out on the dark nav */
-  --logo-glow: drop-shadow(0 0 1px rgba(250, 244, 246, .7)) drop-shadow(0 2px 10px rgba(232, 120, 154, .55));
+  /* a soft pink glow so the dark hair of the pixel logo stands out on the dark nav (no white rim) */
+  --logo-glow: drop-shadow(0 2px 10px rgba(232, 120, 154, .55));
   --glass-border-hover: rgba(232, 120, 154, .55);   /* card border when you hover it */
   /* color-scheme tells the browser which built-in colors to use (scrollbars, form controls) */
   color-scheme: dark;
@@ -74,6 +75,7 @@
     --bar-bg: rgba(232, 120, 154, .14); --btn2-border: rgba(149, 91, 107, .60);
     --placeholder: rgba(232, 120, 154, .08); --footer-bg: rgba(232, 120, 154, .06);
     --grid-line: rgba(71, 50, 56, .07);
+    --grid-cross: rgba(184, 49, 95, 0.45);
     --flare-1-o: .42; --flare-2-o: .30; --flare-3: #E8789A; --flare-3-o: .20; --flare-4-o: .32;
     --streak: #F4A6BD; --streak-o: .45;
     --icon-outline: #473238; --icon-highlight: #FFFFFF;
@@ -92,6 +94,7 @@
   --bar-bg: rgba(232, 120, 154, .14); --btn2-border: rgba(149, 91, 107, .60);
   --placeholder: rgba(232, 120, 154, .08); --footer-bg: rgba(232, 120, 154, .06);
   --grid-line: rgba(71, 50, 56, .07);
+  --grid-cross: rgba(184, 49, 95, 0.45);
   --flare-1-o: .42; --flare-2-o: .30; --flare-3: #E8789A; --flare-3-o: .20; --flare-4-o: .32;
   --streak: #F4A6BD; --streak-o: .45;
   --icon-outline: #473238; --icon-highlight: #FFFFFF;
@@ -193,7 +196,8 @@ body { background: var(--bg); color: var(--text); }
 
 .nav__links { display: flex; align-items: center; gap: 32px; margin: 0; padding: 0; list-style: none; }
 .nav__links a { color: var(--text-2); text-decoration: none; font-family: var(--font-body); font-weight: 500; font-size: 16px; }
-.nav__links a:hover { color: var(--text); }
+/* Hover (and keyboard focus) turns the nav links pink. :not(.btn) skips CONTACT ME, which is already a pink button. */
+.nav__links a:not(.btn):hover, .nav__links a:not(.btn):focus-visible { color: var(--accent-text); }
 /* [aria-current="page"] is an attribute selector: it matches only the link for the page you are on */
 .nav__links a[aria-current="page"] { color: var(--accent-text); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 /* the nav link rule above is more specific than .btn, so give the button its pixel font back */
@@ -230,6 +234,8 @@ body { background: var(--bg); color: var(--text); }
   border-radius: 10px; background: var(--pill-bg); border: 1px solid var(--pill-border);
 }
 .nav__menu-btn svg { width: 22px; height: 18px; fill: var(--pink); }
+/* The square theme and menu buttons get a pink border when you point at them */
+.nav__theme:hover, .nav__menu-btn:hover { border-color: var(--pink); }
 
 /* Small screens: the bar spans the width and the links become a drop-down list.
    1100px is where the full desktop bar (about 1050px with the mode toggle) stops fitting. */
