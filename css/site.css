@@ -172,7 +172,7 @@ a { color: var(--accent-text); }
 
 /* ---------- Home: hero ---------- */
 
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) 460px; gap: 48px; align-items: center; padding-top: 96px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 460px; gap: 48px; align-items: center; padding-top: 40px; }
 .eyebrow { display: flex; align-items: center; gap: 10px; font-size: 18px; color: var(--accent-text); }
 .eyebrow .px-icon { height: 26px; width: auto; }
 .hero h1 { margin-top: 18px; font-size: 72px; max-width: 640px; }
@@ -194,7 +194,7 @@ a { color: var(--accent-text); }
    the headline does not get pushed down. The portrait just hangs a little into the space below. */
 .hero__photo { --photo-w: clamp(420px, 37.5vw, 540px); justify-self: center; width: var(--photo-w); margin-bottom: min(0px, 528px - var(--photo-w) * 1560 / 1308); }
 /* height: auto lets the height follow the width, so the photo is never stretched */
-.hero__photo img { width: 100%; height: auto; image-rendering: auto; }
+.hero__photo img { width: 110%; height: auto; image-rendering: auto; }
 
 .wins { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 728px); justify-content: space-between; gap: 48px; align-items: start; }
 .wins .lead { margin-top: 18px; margin-bottom: 30px; font-size: 18px; color: var(--text); }
