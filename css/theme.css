@@ -45,7 +45,7 @@
   --placeholder: rgba(255, 255, 255, .07);  /* grey placeholder boxes */
   --footer-bg: rgba(0, 0, 0, .28);
   --grid-line: rgba(255, 255, 255, .07);
-  --grid-cross: rgba(250, 200, 216, 0.45);  /* the small crosses where grid lines meet, brighter than the lines */
+  --grid-cross: rgba(250, 200, 216, 0.30);  /* the small crosses where grid lines meet */
   --flare-1: #E8789A; --flare-1-o: .32;
   --flare-2: #C18396; --flare-2-o: .22;
   --flare-3: #955B6B; --flare-3-o: .36;
@@ -75,7 +75,7 @@
     --bar-bg: rgba(232, 120, 154, .14); --btn2-border: rgba(149, 91, 107, .60);
     --placeholder: rgba(232, 120, 154, .08); --footer-bg: rgba(232, 120, 154, .06);
     --grid-line: rgba(71, 50, 56, .07);
-    --grid-cross: rgba(184, 49, 95, 0.5);
+    --grid-cross: rgba(184, 49, 95, 0.38);
     --flare-1-o: .42; --flare-2-o: .30; --flare-3: #E8789A; --flare-3-o: .20; --flare-4-o: .32;
     --streak: #F4A6BD; --streak-o: .45;
     --icon-outline: #473238; --icon-highlight: #FFFFFF;
@@ -94,7 +94,7 @@
   --bar-bg: rgba(232, 120, 154, .14); --btn2-border: rgba(149, 91, 107, .60);
   --placeholder: rgba(232, 120, 154, .08); --footer-bg: rgba(232, 120, 154, .06);
   --grid-line: rgba(71, 50, 56, .07);
-  --grid-cross: rgba(184, 49, 95, 0.5);
+  --grid-cross: rgba(184, 49, 95, 0.38);
   --flare-1-o: .42; --flare-2-o: .30; --flare-3: #E8789A; --flare-3-o: .20; --flare-4-o: .32;
   --streak: #F4A6BD; --streak-o: .45;
   --icon-outline: #473238; --icon-highlight: #FFFFFF;
