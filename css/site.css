@@ -176,12 +176,19 @@ a { color: var(--accent-text); }
 .eyebrow { display: flex; align-items: center; gap: 10px; font-size: 18px; color: var(--accent-text); }
 .eyebrow .px-icon { height: 26px; width: auto; }
 .hero h1 { margin-top: 18px; font-size: 72px; max-width: 640px; }
-/* The name: "Deanne" in the serif, "Faith" on its own line in the pixel font */
-.hero h1.hero__name { font-size: 104px; line-height: 1; }
-.hero__faith { position: relative; display: block; font-family: var(--font-pixel); font-variant-ligatures: none; font-weight: 600; }
-/* The black cat sits in front of the bottom-left of "Faith", tail wagging (6 frames, see .fb-cat) */
+/* The name on one row: "Deanne" in the serif, "Faith" in the pixel font, a deeper pink with a hard pixel shadow */
+:root { --faith: #F2508B; --faith-shadow: #6E2443; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --faith: #C21E5C; --faith-shadow: #F6C3D4; } }
+:root[data-theme="light"] { --faith: #C21E5C; --faith-shadow: #F6C3D4; }
+.hero h1.hero__name { font-size: 104px; line-height: 1.05; max-width: none; white-space: nowrap; }
+.hero__faith {
+  position: relative; display: inline-block;
+  font-family: var(--font-pixel); font-variant-ligatures: none; font-weight: 700;
+  color: var(--faith); text-shadow: 5px 5px 0 var(--faith-shadow);
+}
+/* The black cat sits at the bottom-right of "Faith", tail wagging (6 frames, see .fb-cat) */
 .hero-cat {
-  position: absolute; left: -34px; bottom: -22px; z-index: 1;
+  position: absolute; right: -84px; bottom: -14px; z-index: 1;
   width: 96px; aspect-ratio: 5 / 4; pointer-events: none;
   background: url(../assets/img/whimsy/cat-wag-sprite.svg) 0 0 / 600% 100% no-repeat;
   animation: cat-wag 1.2s steps(6) infinite;
@@ -660,8 +667,9 @@ a { color: var(--accent-text); }
 
   .hero { grid-template-columns: minmax(0, 1fr); gap: 48px; padding-top: 72px; }
   .hero h1 { font-size: 44px; }
-  .hero h1.hero__name { font-size: 68px; }
-  .hero-cat { width: 68px; left: -22px; bottom: -16px; }
+  .hero h1.hero__name { font-size: clamp(40px, 12.5vw, 68px); }
+  .hero__faith { text-shadow: 3px 3px 0 var(--faith-shadow); }
+  .hero-cat { width: 52px; right: -48px; bottom: -8px; }
   .hero .lead { font-size: 16px; }
   .btn-row { flex-direction: column; align-items: flex-start; gap: 16px; }
   /* Nearly full width on phones: 92vw is a bit wider than the 48px-padded container, so it centers past both edges */
