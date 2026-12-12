@@ -166,7 +166,7 @@ a { color: var(--accent-text); }
 
 /* ---------- Home: hero ---------- */
 
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 64px; align-items: center; padding-top: 96px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 460px; gap: 48px; align-items: center; padding-top: 96px; }
 .eyebrow { display: flex; align-items: center; gap: 10px; font-size: 18px; color: var(--accent-text); }
 .eyebrow .px-icon { height: 26px; width: auto; }
 .hero h1 { margin-top: 18px; font-size: 72px; max-width: 640px; }
@@ -179,9 +179,16 @@ a { color: var(--accent-text); }
 .loading__bar i { width: 11px; height: 12px; background: var(--pink); }
 .loading__bar i.is-empty { background: var(--placeholder); border: 1px solid var(--glass-border); }
 
-.hero__photo { justify-self: center; width: 380px; }
+/* The portrait is a transparent PNG/WebP with the bubble drawn in, so no box, border or shadow goes around it.
+   clamp(min, preferred, max) grows with the screen but stays between the two limits. On wide screens
+   it is a little wider than its 460px column and spills evenly past both edges (justify-self: center).
+   The image has empty space around the bubble on purpose (head and foot poke out), so never crop it. */
+/* The negative bottom margin takes away the extra height the bigger portrait adds (1560/1308 is its
+   height-to-width ratio, 528px was the old photo's height), so the grid row stays the same height and
+   the headline does not get pushed down. The portrait just hangs a little into the space below. */
+.hero__photo { --photo-w: clamp(420px, 37.5vw, 540px); justify-self: center; width: var(--photo-w); margin-bottom: min(0px, 528px - var(--photo-w) * 1560 / 1308); }
 /* height: auto lets the height follow the width, so the photo is never stretched */
-.hero__photo img { width: 100%; height: auto; }
+.hero__photo img { width: 100%; height: auto; image-rendering: auto; }
 .hero__photo figcaption { display: flex; align-items: center; gap: 12px; margin: 40px 0 0 0; font-size: 15px; font-weight: 600; color: var(--text); }
 .hero__photo figcaption .px-icon { height: 22px; width: auto; }
 
@@ -326,8 +333,8 @@ a { color: var(--accent-text); }
 
 @media (max-width: 1100px) {
   .page { padding-top: 90px; }
-  .hero { grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; padding-top: 72px; }
-  .hero__photo { width: 320px; }
+  .hero { grid-template-columns: minmax(0, 1fr) clamp(320px, 38vw, 400px); gap: 40px; padding-top: 72px; }
+  .hero__photo { width: 100%; margin-bottom: 0; }
   .hero h1 { font-size: 60px; }
   .grid--work { grid-template-columns: minmax(0, 1fr); }
   .grid--work .stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
@@ -354,7 +361,8 @@ a { color: var(--accent-text); }
   .hero h1 { font-size: 44px; }
   .hero .lead { font-size: 16px; }
   .btn-row { flex-direction: column; align-items: flex-start; gap: 16px; }
-  .hero__photo { width: 296px; justify-self: center; }
+  /* Nearly full width on phones: 92vw is a bit wider than the 48px-padded container, so it centers past both edges */
+  .hero__photo { width: 92vw; max-width: 560px; justify-self: center; }
   .hero__photo figcaption { margin-top: 28px; }
 
   .home-section { margin-top: 100px; }
