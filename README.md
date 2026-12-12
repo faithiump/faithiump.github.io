@@ -81,7 +81,6 @@ The site is hosted at `faithiump.github.io`, so the GitHub repository has to be 
 
 Keep these working when you edit:
 
-- A **Skip to content** link appears when you press Tab on page load.
 - With reduced motion turned on, the background stops moving, the avatar stops blinking, and nothing pops in on scroll.
 - To make a new element pop in on scroll, add the `data-reveal` attribute to it.
 - The mobile menu button has `aria-expanded`, and Escape closes the menu.
@@ -90,6 +89,6 @@ Keep these working when you edit:
 
 ## Credits
 
-Fonts: DM Serif Display, Pixelify Sans, Silkscreen and Figtree from Google Fonts. Avatar pixel art by Renzzo, used and animated with permission.
+Fonts: DM Serif Display, Pixelify Sans, Silkscreen and Figtree from Google Fonts. Avatar pixel art by John Renzzo Montenegro, used and animated with permission.
 
 © Deanne Faith Pandes. All rights reserved.

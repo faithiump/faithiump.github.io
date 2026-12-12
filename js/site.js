@@ -257,8 +257,8 @@
 
   btn.addEventListener("click", function () {
     window.scrollTo({ top: 0, behavior: lessMotion.matches ? "auto" : "smooth" });
-    // Send keyboard focus back to the top too (the skip link is the first thing on the page)
-    var skip = document.querySelector(".skip-link");
-    if (skip) skip.focus({ preventScroll: true });
+    // Send keyboard focus back to the top too: the logo is the first link on the page
+    var logo = document.querySelector(".nav__logo");
+    if (logo) logo.focus({ preventScroll: true });
   });
 })();
