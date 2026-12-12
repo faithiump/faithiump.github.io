@@ -189,10 +189,11 @@ a { color: var(--accent-text); }
 /* The two hero buttons are the same size: a grid with equal columns (1fr each), as wide as the bigger button needs. */
 .hero .btn-row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: fit-content; align-items: stretch; }
 .hero__cv { position: relative; display: flex; }
-.hero__cv .btn { flex: 1; }
-/* The black cat stands against the CV button's right edge, centered on it and taller than the button, tail wagging */
+.hero__cv .btn { flex: 1; padding-right: 44px; }   /* extra room on the right so the cat never covers the words */
+/* The black cat stands at the CV button's bottom-right, feet level with the button's bottom,
+   part of its body in front of the button, tail wagging */
 .hero-cat {
-  position: absolute; left: calc(100% - 6px); top: 50%; translate: 0 -50%; z-index: 1;
+  position: absolute; left: calc(100% - 26px); bottom: 0; z-index: 1;
   width: 96px; aspect-ratio: 5 / 4; pointer-events: none;
   background: url(../assets/img/whimsy/cat-wag-sprite.svg) 0 0 / 600% 100% no-repeat;
   animation: cat-wag 1.2s steps(6) infinite;
